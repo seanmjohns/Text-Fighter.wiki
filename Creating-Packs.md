@@ -244,6 +244,7 @@ The `requirements` stores methods that are invoked to determine if the enemy can
 The `finalBoss` stores if the enemy is the finalBoss. If it is not given, then it defaults to false.  
 The `postMethods` array stores the methods that are executed when the enemy dies. Not required if there are none.  
 The `rewardsMethods` array stores the rewards that are received from killing the enemy. Not required if there are none.  
+The `chance` stores the chance that the reward is received. It must be an integer that represents a percentage without a percent sign. Required.   
 
 An Example of an enemy. The example is of the man enemy, the first enemy added to the game:
 ```json
