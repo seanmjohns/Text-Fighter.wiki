@@ -1,0 +1,275 @@
+# Creating Packs
+
+Packs can easily be created by anyone with no programming required (Except some understanding of java programming).  
+A good way to learn the syntax of these packs is to look at the defaults. They are located in src/main/res/.  
+
+## Mod Packs
+
+Mod Packs are packs that modify/add/remove locations.  
+They change the basic functionality of the game.
+
+`name` is the name of the location.
+
+`interfaces` array is an array of the locations that are displayed. They are displayed in order of appearance in the file.
+
+`choices` array is an array of all the choices the user can make at the location. It is possible (and very likely) that not all choices will be available at once because the requirements determine if the choice is available. If all requirements of a choice return `true`, then the choice is available to the player. Each choice has a name that the player inputs, a description of what it does, how to use the choice, and its own array of methods that are executed when the choice is chosen. Each method corresponds to a method name in the source code. The class is the class that the method is located in. The field is the instance that the method is acted upon. The field is not required. Each method has its own set of default arguments and argument types. The argument types reflect the types of the arguments used in the method and in the default arguments. "0" means the argument is a String, and "1" means the argument is an int. The arguments and argumentTypes array do not have to match. All extra arguments the user gives are appended to the arguments of the methods while the game is running. There can be as many methods as you like.
+
+Each `requirement` of the choices has its own class, method, field, arguments, and argumentTypes. These work just like the methods of the choices, except that the player does not input arguments. You can have as many as you like.
+
+Each `premethod` of the location has its own class, method, field, arguments, and argumentTypes. These work just like the requirements except that they executed when the user goes to the location.
+
+You should invest some time in learning the json syntax if you are planning to create a pack so that nothing messes up. The syntax is very simple.
+
+Example:
+
+```json
+{
+    "name" : "name",
+
+    "interfaces" : [
+
+        "interface name",
+        "another interface name"
+
+    ],
+
+    "choices" : [
+
+        {
+            "name" : "choicename",
+            "description" : "desc",
+            "usage" : "usage",
+            "methods" : [
+
+                {
+                    "method" : "methodNameInCode",
+                    "class" : "classname",
+                    "field" : "fieldNameInCode",
+                    "arguments" : [
+
+                        "a string",
+                        "237"
+
+                    ],
+                    "argumentTypes" : [
+
+                        "0",
+                        "1"
+
+                    ]
+                },
+
+                {
+                    "method" : "anotherMethodNameInCode",
+                    "class" : "classname",
+                    "field" : "fieldNameInCode",
+                    "arguments" : [
+
+                        "another string",
+                        "232"
+
+                    ],
+                    "argumentTypes" : [
+
+                        "0",
+                        "1"
+
+                    ]
+                }
+            ],
+
+            "requirements" : [
+
+                {
+                    "method" : "anotherMethodNameInCode",
+                    "class" : "classname",
+                    "field" : "fieldNameInCode",
+                    "arguments" : [
+
+                        "another string",
+                        "232"
+
+                    ],
+                    "argumentTypes" : [
+
+                        "0",
+                        "1"
+
+                    ]
+                }
+            ]
+        }
+    ],
+    "premethods" : [
+
+        {
+            "method" : "methodNameInCode",
+            "class" : "classname",
+            "field" : "fieldNameInCode",
+            "arguments" : [
+
+                "a string",
+                "237"
+
+            ],
+            "argumentTypes" : [
+
+                "0",
+                "1"
+
+            ]
+        },
+
+        {
+            "method" : "anotherMethodNameInCode",
+            "class" : "classname",
+            "field" : "fieldNameInCode",
+            "arguments" : [
+
+                "another string",
+                "232"
+
+            ],
+            "argumentTypes" : [
+
+                "0",
+                "1"
+
+            ]
+        }
+    ]
+}
+```
+
+
+
+## Interface Packs
+
+Interface Packs are packs that modify/add/remove interfaces.  
+They change the look and feel the of the game.
+
+The `name` is the name of the interface that is used in the locations
+
+The `interface` is what is shown when a location's interfaces are printed. There can be as many lines as you want.
+
+The `tag` in the second line of the interface corresponds to a tag in the default tag file in the resources directory in the source code (or a custom tag that is in a file the pack called 'tags.json'). See the tags section for more information.
+
+Example:
+
+```json
+{
+
+    "name" : "interfaceName",
+
+    "interface" : [
+
+        "first line",
+        "second line <tag>",
+        "You can have as many lines as you want"
+
+    ]
+
+}
+```
+
+### Tags
+
+Tags are strings inside of interface arrays that call a function that returns a String, int, or ArrayList<String>. If it does not, then it is omitted. The returned Object is placed into the interface at the place where the tag is, and the tag is removed.
+
+Custom tags are stored in the tags.json file in an interface pack.
+
+Tags are enclosed in angle brackets "<>"
+
+Example: `<choices>`
+
+The `tag` stores the raw string of the tag, including the angle brackets. Required.  
+The `class` stores the class of the method to be called. Required.  
+The `method` stores the method that is to be called. Required.  
+The `arguments` is an array that stores the arguments of the method. This is not required if there are no arguments.  
+The `argumentTypes` is an array that stores the argument types of the method. "0" means that the argument is a String, and "1" means that the argument is an int. This must match with the method or it is omitted. This is not required if there are no arguments.  
+The `field` stores the field that is the instance that the method is to be called upon. This is not required.  
+All of these can be in any order.  
+
+An Example of a tags.json file. This is the tags file in the resources directory of the source code at the time of writing:
+
+```json
+{
+    "tags" : [
+        {
+            "tag" : "<saves>",
+            "class" : "org.textfighter.TextFighter",
+            "method" : "getSaves",
+            "arguments" : [],
+            "argumentTypes" : [],
+            "field" : "player"
+        },
+        {
+            "tag" : "<coins>",
+            "class" : "org.textfighter.Player",
+            "method" : "getCoins",
+            "arguments" : [],
+            "argumentTypes" : [],
+            "field" : "player"
+        },
+        {
+            "tag" : "<mana>",
+            "class" : "org.textfighter.Player",
+            "method" : "getMagic",
+            "arguments" : [],
+            "argumentTypes" : [],
+            "field" : "player"
+        },
+        {
+            "tag" : "<enemies>",
+            "class" : "org.textfighter.TextFighter",
+            "method" : "getPossibleEnemyOutputs",
+            "arguments" : [],
+            "argumentTypes" : []
+        }
+
+    ]
+}
+```
+## Enemy Packs
+
+Enemy Packs are packs that modify/add/remove enemies.
+They change the fights in the game.
+
+The `name` stores the name of the enemy. Required.  
+The `health` stores the health of the enemy. Required.  
+The `maxhealth` stores the maximum health of the enemy. Required.  
+The `strength` stores the strength of the enemy. Required.  
+The `levelRequirement` stores the required level for the enemy to be fought. If not given or less than 1, then it defaults to 1.  
+The `requirements` stores methods that are invoked to determine if the enemy can be fought. The methods that are put here must return a boolean. The levelRequirement requirement does NOT go here. Not required if there are none.  
+The `finalBoss` stores if the enemy is the finalBoss. If it is not given, then it defaults to false.  
+The `postMethods` array stores the methods that are executed when the enemy dies. Not required if there are none.  
+The `rewardsMethods` array stores the rewards that are received from killing the enemy. Not required if there are none.  
+
+An Example of an enemy. The example is of the man enemy, the first enemy added to the game:
+```json
+{
+    "name" : "Insane_Man",
+    "health" : "50",
+    "maxhealth" : "50",
+    "strength" : "10",
+    "levelRequirement" : "1",
+    "requirements" : [],
+    "finalBoss" : "false",
+    "postMethods" : [],
+    "rewardMethods" : [
+        {
+            "method" : "getCoins",
+            "class" : "org.textfighter.TextFighter",
+            "field" : "player",
+            "arguments" : ["10"],
+            "argumentTypes" : ["1"]
+        },
+        {
+            "method" : "increaseExperience",
+            "class" : "org.textfighter.TextFighter",
+            "field" : "player",
+            "arguments" : ["10"],
+            "argumentTypes" : ["1"]
+        }
+    ]
+}```
