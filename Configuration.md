@@ -1,0 +1,53 @@
+# Config
+
+The game can be configured to the user's preferences.
+
+## Display Colors
+
+The display colors file changes the colors of errors, warnings, output, previous commands, loading progress, and the prompt 
+
+Syntax: `key=color`
+
+Possible Keys: `error`, `progress`, `output`, `prompt`, `previousCommand`, `warning`
+
+Possible Colors: `black`, `red`, `green`, `yellow`, `blue`, `purple`, `cyan`, `white`
+
+An example of a displayColors config file. It uses all of the default colors:
+```
+error=red
+progress=blue
+output=green
+prompt=green
+previousCommand=green
+warning=yellow
+```
+
+## Packs
+
+The game can be modded to ways the users desires.
+
+There are three types of packs
+* Mod pack - Modifies/adds/removes locations
+* Interface pack - Modifies/adds/removes interfaces and interface tags
+* Enemy pack - Modifies/adds/removes enemies
+
+Packs should be placed in their respective directories:
+* Mod pack -> packs/modpacks
+* Interface pack -> packs/intpacks
+* Enemy pack -> packs/enemypacks
+
+To use the packs, modify the packs file in the config directory - `config/packs`
+
+Syntax: `packType=packDirectoryName`  
+
+Possible `packType`s: `intpack`, `modpack`, `enemypack`  
+
+`PackDirectoryName` should match the name of the desired pack
+
+Here is an example of a packs config file: 
+```
+intpack=myGreatInterfacePack
+modpack=myGreatModPack
+enemypack=myGreatEnemyPack
+```
+
