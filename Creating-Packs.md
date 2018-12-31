@@ -262,14 +262,16 @@ An Example of an enemy. The example is of the man enemy, the first enemy added t
             "class" : "org.textfighter.TextFighter",
             "field" : "player",
             "arguments" : ["10"],
-            "argumentTypes" : ["1"]
+            "argumentTypes" : ["1"],
+            "chance" : "100"
         },
         {
             "method" : "increaseExperience",
             "class" : "org.textfighter.TextFighter",
             "field" : "player",
             "arguments" : ["10"],
-            "argumentTypes" : ["1"]
+            "argumentTypes" : ["1"],
+            "chance" : "100"
         }
     ]
 }```
