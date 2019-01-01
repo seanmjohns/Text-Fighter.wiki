@@ -26,6 +26,10 @@ previousCommand=green
 warning=yellow
 ```
 
+### Warnings
+
+Warnings will be outputted that say if colors are enabled or disabled. If you wish to disable the warnings, just type `disableWarnings` in the `displayColors` file on its own line.
+
 ## Packs
 
 The game can be modded to ways the users desires.
