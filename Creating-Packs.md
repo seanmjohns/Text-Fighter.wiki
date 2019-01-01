@@ -275,4 +275,5 @@ An Example of an enemy. The example is of the man enemy, the first enemy added t
             "chance" : "100"
         }
     ]
-}```
+}
+```
