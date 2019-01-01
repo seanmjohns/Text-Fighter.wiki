@@ -4,7 +4,7 @@ The game can be configured to the user's preferences.
 
 ## Display Colors
 
-The display colors file changes the colors of errors, warnings, output, previous commands, loading progress, and the prompt 
+The display colors file changes the colors of errors, warnings, output, previous commands, loading progress, and the prompt. Note that they do not work in terminals that do not support ansi escape codes.
 
 Syntax: `key=color`
 
