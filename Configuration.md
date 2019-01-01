@@ -26,6 +26,8 @@ previousCommand=green
 warning=yellow
 ```
 
+Any changes in the `displayColors` file will not take effect until you relaunch the game (Don't worry about your save, it is saved automatically after every time a player value is changed).
+
 ### Warnings
 
 Warnings will be outputted that say if colors are enabled or disabled. If you wish to disable the warnings, just type `disableWarnings` in the `displayColors` file on its own line.
