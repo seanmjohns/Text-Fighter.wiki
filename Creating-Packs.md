@@ -20,6 +20,8 @@ Each `premethod` of the location has its own class, method, field, arguments, an
 
 You should invest some time in learning the json syntax if you are planning to create a pack so that nothing messes up. The syntax is very simple.
 
+See the Omit section for omitting things.
+
 Example:
 
 ```json
@@ -154,6 +156,8 @@ The `interface` is what is shown when a location's interfaces are printed. There
 
 The `tag` in the second line of the interface corresponds to a tag in the default tag file in the resources directory in the source code (or a custom tag that is in a file the pack called 'tags.json'). See the tags section for more information.
 
+See the Omit section for omitting things.
+
 Example:
 
 ```json
@@ -191,6 +195,8 @@ The `field` stores the field that is the instance that the method is to be calle
 All of these can be in any order.  
 
 An Example of a tags.json file. This is the tags file in the resources directory of the source code at the time of writing:
+
+Tags cannot be omitted, as there is no reason to omit them.
 
 ```json
 {
@@ -246,6 +252,8 @@ The `postMethods` array stores the methods that are executed when the enemy dies
 The `rewardsMethods` array stores the rewards that are received from killing the enemy. Not required if there are none.  
 The `chance` stores the chance that the reward is received. It must be an integer that represents a percentage without a percent sign. Required.   
 
+See the Omit section for omitting things.
+
 An Example of an enemy. The example is of the man enemy, the first enemy added to the game:
 ```json
 {
@@ -276,4 +284,19 @@ An Example of an enemy. The example is of the man enemy, the first enemy added t
         }
     ]
 }
+```
+
+## omit.txt Files
+
+Omit files omit enemies, locations, and interfaces with names specified in the file.
+
+All you have to do is write the name of the thing to be omitted in the file on it's own line.
+
+Syntax: `name`
+
+Example File;
+
+```
+menu
+saves
 ```
