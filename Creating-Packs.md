@@ -286,7 +286,7 @@ An Example of an enemy. The example is of the man enemy, the first enemy added t
 }
 ```
 
-## omit.txt Files
+## Omit.txt Files
 
 Omit files omit enemies, locations, and interfaces with names specified in the file.
 
