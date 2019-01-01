@@ -1,7 +1,7 @@
 # Creating Packs
 
 Packs can easily be created by anyone with no programming required (Except some understanding of java programming).  
-A good way to learn the syntax of these packs is to look at the defaults. They are located in src/main/res/. Note that the tags are not located in the interfaces directory in the default packs, but they should be in all other packs.
+A good way to learn the syntax of these packs is to look at the defaults. They are located in `src/main/res/`. Note that the tags are not located in the interfaces directory in the default packs, but they should be in all other packs.
 
 ## Mod Packs
 
