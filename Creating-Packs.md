@@ -298,7 +298,7 @@ All you have to do is write the name of the thing to be omitted in the file on i
 
 Syntax: `name`
 
-Example File;
+Example File:
 
 ```
 menu
