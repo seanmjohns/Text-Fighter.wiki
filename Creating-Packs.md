@@ -290,6 +290,8 @@ An Example of an enemy. The example is of the man enemy, the first enemy added t
 
 Omit files omit enemies, locations, and interfaces with names specified in the file.
 
+The file should be called `omit.txt` or the game will not be able to find it. Place them in their respective packs.
+
 All you have to do is write the name of the thing to be omitted in the file on it's own line.
 
 Syntax: `name`
