@@ -2,9 +2,13 @@
 
 The game can be configured to the user's preferences.
 
-## Display Colors
+## Display Colors (On Unix systems)
 
 The display colors file changes the colors of errors, warnings, output, previous commands, loading progress, and the prompt. Note that they do not work in terminals that do not support ansi escape codes.
+
+They can be disabled in the `displayColors` file by typing `disable` on its own line. If codes are outputted then you should disable display colors in the `displayColors` file (This will make the codes not be outputted).
+
+Note that the display colors do not work if you are not using a terminal that supports ANSI escape codes (Most terminals on Unix-like systems do support ANSI escape codes. Windows 10 does not support them. For other terminals, do a quick google search to find out if they support ANSI escape codes.
 
 Syntax: `key=color`
 
