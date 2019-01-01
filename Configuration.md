@@ -55,3 +55,4 @@ modpack=myGreatModPack
 enemypack=myGreatEnemyPack
 ```
 
+If you want to create packs go [here](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs).
