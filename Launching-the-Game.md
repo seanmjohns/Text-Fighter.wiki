@@ -1,8 +1,7 @@
 # Launching the Game
 
-To get the game's code:  
+All you need to do is run these commands
+
 `git clone https://github.com/pigcoder3/Text-Fighter.git`
 
-To run the game:
-
-Execute `./run.sh`
+`./run.sh`
