@@ -8,7 +8,7 @@ The display colors file changes the colors of errors, warnings, output, previous
 
 They can be disabled in the `displayColors` file by typing `disable` on its own line. If codes are outputted then you should disable display colors in the `displayColors` file (This will make the codes not be outputted). It is highly recommended to disable colors if you are using a terminal without ANSI escape code support.
 
-Note that the display colors do not work if you are not using a terminal that supports ANSI escape codes (Most terminals on Unix-like systems do support ANSI escape codes. Older versions of Windows do not support them (prior to Windows 10). If you ware using Windows 10, there is a special hack to enable ANSI escape codes. For other terminals, do a quick google search to find out if they support ANSI escape codes.
+Note that the display colors do not work if you are not using a terminal that supports ANSI escape codes (Most terminals on Unix-like systems do support ANSI escape codes. Windows does not support them. For other terminals, do a quick google search to find out if they support ANSI escape codes.
 
 Syntax: `key=color`
 
