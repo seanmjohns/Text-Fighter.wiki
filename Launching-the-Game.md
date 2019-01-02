@@ -5,4 +5,4 @@ To get the game's code:
 
 To run the game:
 
-Execute `run.sh`
+Execute `./run.sh`
