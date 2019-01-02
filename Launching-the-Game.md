@@ -5,6 +5,4 @@ To get the game's code:
 
 To run the game:
 
-If you are using Linux/Macos, you can run the `run.sh` script in the root of the repository.
-
-If you are using Windows, you can run the `run.bat` script in the root of the repository.
+Execute `run.sh`
