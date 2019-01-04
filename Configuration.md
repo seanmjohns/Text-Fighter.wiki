@@ -75,4 +75,4 @@ Syntax: `promptString:prompt`
 
 An example of this used in the file. It uses the default prompt:
 
-`promptString: > 
+`promptString: > `
