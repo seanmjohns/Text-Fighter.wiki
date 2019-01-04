@@ -21,4 +21,5 @@ The default color is green.
 ## Winning the game
 
 The game is beaten when the final boss has been killed.  
-The final boss is labeled with " - FINAL BOSS" in the enemy choice menu
+The final boss is labeled with " - FINAL BOSS" in the enemy choice menu.  
+Once the player beats the game, he/she can continue on to fight enemies, but when he/she dies, the save is not deleted.
