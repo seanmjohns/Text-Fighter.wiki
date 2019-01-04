@@ -6,4 +6,4 @@ All you need to do to run the game is run these commands:
 
 `./run.sh -c`
 
-The first time you launch the game (or some code was changed), run the `run.sh` script with option `-c`. This will compile the game. Afterwards, you do not need the `-c` option.
+The first time you launch the game (or some code or the default resources were changed), run the `run.sh` script with option `-c`. This will compile the game. Afterwards, you do not need the `-c` option.
