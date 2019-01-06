@@ -6,6 +6,8 @@ A good way to learn the syntax of these packs is to look at the defaults. They a
 
 To test any packs you make, all you need to do is specify them in the packs file (see [config](https://github.com/pigcoder3/Text-Fighter/wiki/Configuration#Packs)) and execute the run command with the `--test` option (Note that this will also test the default pack). If you get any PackErrors that do not have to deal with the default pack, you have made a mistake. You can tell if it deals with the default pack if error comes right after `"Loading [something] from the default pack"`.
 
+All `methods` of all pack types (eg. methods, requirements, enemy actions, premethods, postmethods, rewardmethods) all are restricted to String, int and boolean types. They correspond with 0, 1, and 2.  
+
 ## Mod Packs
 
 Mod Packs are packs that modify/add/remove locations.  
@@ -194,7 +196,8 @@ The `class` stores the class of the method to be called. Required.
 The `method` stores the method that is to be called. Required.  
 The `arguments` is an array that stores the arguments of the method. This is not required if there are no arguments.  
 The `argumentTypes` is an array that stores the argument types of the method. "0" means that the argument is a String, and "1" means that the argument is an int. This must match with the method or it is omitted. This is not required if there are no arguments.  
-The `field` stores the field that is the instance that the method is to be called upon. This is not required.  
+The `field` stores the field that is the instance that the method is to be called upon. Not required if the `fieldclass` is not given.  
+The `fieldclass` stores the class that conatins the field. Not required if the `field` is not given.  
 All of these can be in any order.  
 
 An Example of a tags.json file. This is the tags file in the resources directory of the source code at the time of writing:
@@ -249,11 +252,10 @@ The `health` stores the health of the enemy. Required.
 The `maxhealth` stores the maximum health of the enemy. Required.  
 The `strength` stores the strength of the enemy. Required.  
 The `levelRequirement` stores the required level for the enemy to be fought. If not given or less than 1, then it defaults to 1.  
-The `requirements` stores methods that are invoked to determine if the enemy can be fought. The methods that are put here must return a boolean. The levelRequirement requirement does NOT go here. Not required if there are none.  
+The `requirements` stores methods that are invoked to determine if the enemy can be fought. The methods that are put here must return a boolean. These work just like the ones in the other packs. The levelRequirement requirement does NOT go here. Not required if there are none.  
 The `finalBoss` stores if the enemy is the finalBoss. If it is not given, then it defaults to false.  
-The `postMethods` array stores the methods that are executed when the enemy dies. Not required if there are none.  
-The `rewardsMethods` array stores the rewards that are received from killing the enemy. Not required if there are none.  
-The `chance` stores the chance that the reward is received. It must be an integer that represents a percentage without a percent sign. Required.   
+The `postMethods` array stores the methods that are executed when the enemy dies. The syntax is just like in the other packs. Not required if there are none.  
+The `rewardMethods` array stores the rewards that are received from killing the enemy. The syntax is just like in the other packs. Not required if there are none. The `chance` stores the chance that the reward is received. It must be an integer that represents a percentage without a percent sign. Required. The rest of the keys work like in the other packs.  
 
 See the Omit section for omitting things.
 
@@ -271,16 +273,18 @@ An Example of an enemy. The example is of the man enemy, the first enemy added t
     "rewardMethods" : [
         {
             "method" : "getCoins",
-            "class" : "org.textfighter.TextFighter",
+            "class" : "org.textfighter.Player",
             "field" : "player",
+            "fieldclass" : "org.textfighter.TextFighter",
             "arguments" : ["10"],
             "argumentTypes" : ["1"],
             "chance" : "100"
         },
         {
             "method" : "increaseExperience",
-            "class" : "org.textfighter.TextFighter",
+            "class" : "org.textfighter.Player",
             "field" : "player",
+            "fieldclass" : "org.textfighter.TextFighter",
             "arguments" : ["10"],
             "argumentTypes" : ["1"],
             "chance" : "100"
