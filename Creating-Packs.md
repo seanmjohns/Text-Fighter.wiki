@@ -110,7 +110,7 @@ Example:
             "method" : "methodNameInCode",
             "class" : "classname",
             "field" : "fieldNameInCode",
-            "fieldclass" : "theClassTheContainsTheField"
+            "fieldclass" : "theClassTheContainsTheField",
             "arguments" : [
 
                 "a string",
