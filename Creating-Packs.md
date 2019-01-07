@@ -27,7 +27,7 @@ Reward methods have an extra key: `chance`. It is the probability that the metho
 
 Requirement methods do not have extra keys. They are tested to determine if something can be used (eg. enemy, method).
 
-Enemyaction methods are methods that are 
+Enemyaction methods are invoked at a random chance. They chance that an action is invoked decreases when there are more actions. One action is autmatically possible: attack. It invokes the damage method in player with the amount of strength the enemy has.  
 
 ## Mod Packs
 
