@@ -6,7 +6,28 @@ A good way to learn the syntax of these packs is to look at the defaults. They a
 
 To test any packs you make, all you need to do is specify them in the packs file (see [config](https://github.com/pigcoder3/Text-Fighter/wiki/Configuration#Packs)) and execute the run command with the `--test` option . If you get any PackErrors, you have made a mistake. If you wish to test the default pack too, run `./run.sh --test --defaultpackmsgs`.
 
-All `methods` of all pack types (eg. methods, requirements, enemy actions, premethods, postmethods, rewardmethods) all are restricted to String, int and boolean types. They correspond with 0, 1, and 2.  
+All `methods` of all pack types (eg. methods, requirements, enemy actions, premethods, postmethods, rewardmethods) are restricted to String, int and boolean types. They correspond with 0, 1, and 2.  
+
+## Methods
+
+Methods are a basic building block of packs. Different kinds function almost the same
+
+The basic parts of methods are `method`, `class`, `field`, `fieldclass`, `arguments`, and `argumentTypes`.
+
+`method` stores the method that is used.  
+`class` stores the class that contains the `method`.  
+`field` stores the field that the function acts upon. Not required.  
+`fieldclass` stores that class that contains the `field`. Not required if field not given.
+`arguments` are the arguments that are given to the methods.  
+`argumentTypes` are the `arguments` types so that the game knows what method you are talking about.
+
+Premethod and postmethod methods are created just like regular methods. Premethods are executed when their enemy is created (If it is part of an enemy), or when the player moves to a certain location (If it is part of a location) if the requirements are met.
+
+Reward methods have an extra key: `chance`. It is the probability that the method will execute (The probability that the reward is received). The `chance` is 1 - 100, so `100` would be 100%, `50` would be 50%, and `1` would be 1%. Reward methods do not have requirements.
+
+Requirement methods do not have extra keys. They are tested to determine if something can be used (eg. enemy, method).
+
+Enemyaction methods are methods that are 
 
 ## Mod Packs
 
@@ -17,11 +38,11 @@ They change the basic functionality of the game.
 
 `interfaces` array is an array of the locations that are displayed. They are displayed in order of appearance in the file. The choices interface or a parody of it must be in the interfaces array.
 
-`choices` array is an array of all the choices the user can make at the location. It is possible (and very likely) that not all choices will be available at once because the requirements determine if the choice is available. If all requirements of a choice return `true` (And it has valid methods), then the choice is available to the player. Each choice has a `name` that the player inputs, a `description` of what it does, how to use the choice (`usage`), and its own array of `methods` that are executed when the choice is chosen. Each method corresponds to a method name in the source code. The class is the class that the method is located in. The `field` is the instance that the method is acted upon. The `field` is not required. the `fieldclass` is the class that contains the `field`. Each method has its own set of default `arguments` and `argumentTypes`. The argument types reflect the types of the arguments used in the method and in the default arguments. "0" means the argument is a String, and "1" means the argument is an int. The `arguments` and `argumentTypes` arrays do not have to match. All extra arguments the user gives are appended to the arguments of the methods while the game is running. There can be as many methods as you like.
+`choices` array is an array of all the choices the user can make at the location. It is possible (and very likely) that not all choices will be available at once because the requirements determine if the choice is available.
 
-Each `requirement` of the choices has its own `class`, `method`, `field`, `arguments`, `argumentTypes`, and `neededBoolean`. These work just like the methods of the choices, except that the player does not input arguments, and `neededBoolean`. `neededBoolean` stores the boolean that is needed for the requirement to be met. You can have as many as you like.
+`requirements` are methods. They have an extra key: `neededBoolean`. These work just like the methods of the choices, except that the player does not input arguments. `neededBoolean` stores the boolean that is needed for the requirement to be met. You can have as many requirements as you like.
 
-Each of the `premethods` of the location has its own `class`, `method`, `field`, `arguments`, and `argumentTypes`. These work just like the requirements except that they executed when the user goes to the location.
+`premethods` work just like the requirements except that they executed when the user goes to the location.
 
 You should invest a few minutes in learning the json syntax if you are planning to create a pack so that nothing messes up. The syntax is very simple.
 
@@ -269,6 +290,7 @@ An Example of an enemy. The example is of the man enemy, the first enemy added t
     "levelRequirement" : "1",
     "requirements" : [],
     "finalBoss" : "false",
+    "premethods" : [],
     "postMethods" : [],
     "rewardMethods" : [
         {
@@ -289,7 +311,9 @@ An Example of an enemy. The example is of the man enemy, the first enemy added t
             "argumentTypes" : ["1"],
             "chance" : "100"
         }
-    ]
+    ],
+
+    "actions" : []
 }
 ```
 
