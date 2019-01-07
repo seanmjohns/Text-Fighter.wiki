@@ -1,9 +1,9 @@
 # Launching the Game
 
-All you need to do to run the game is run these commands:
+To launch the game...
 
-`git clone https://github.com/pigcoder3/Text-Fighter.git`
+Clone the repository: `git clone https://github.com/pigcoder3/Text-Fighter.git`
 
-`./run.sh -c`
+Compile and run the game: `./run.sh --compile`
 
-The first time you launch the game (or some code or the default resources were changed), run the `run.sh` script with option `-c`. This will compile the game. Afterwards, you do not need the `-c` option.
+After the first time you compile the game, you do not need the `--compile` option. Just run `./run.sh`.
