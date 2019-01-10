@@ -55,7 +55,7 @@ Each argument corresponds with an element in the `argumentTypes` array, which te
 
 #### The Null Type
 
-The null type is special because it is specified in a specific way. To put the `null` type in the arguments array, put `%null%`. Do not change the ArgumentTypes array, this should match with the corresponding method.
+The null type is special because it is put into the pack files in a specific way. To put the `null` type in the arguments array, put `%null%`. Do not change the ArgumentTypes array, this should match with the corresponding method. Note that the null type cannot be entered by the user.
 
 ## Mod Packs
 
