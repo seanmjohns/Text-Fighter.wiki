@@ -6,6 +6,15 @@ A good way to learn the syntax of these packs is to look at the defaults. They a
 
 To test any packs you make, all you need to do is specify them in the packs file (see [config](https://github.com/pigcoder3/Text-Fighter/wiki/Configuration#Packs)) and execute the run command with the `--test` option . If you get any PackErrors, you have made a mistake. If you wish to test the default pack too, run `./run.sh --test --defaultpackmsgs`.
 
+# Table of Contents
+
+ - [General Methods](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Methods)
+ - [Mod Packs](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Mod-Packs)
+ - [Interface Packs](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Interface-Packs)
+   - [Tags](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#tags)
+ - [Enemy Packs](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Enemy-Packs)
+ - [Omit Files](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#omittxt-files)
+
 All `methods` of all pack types (eg. methods, requirements, enemy actions, premethods, postmethods, rewardmethods) are restricted to String, int and boolean types. They correspond with 0, 1, and 2.  
 
 ## Methods
