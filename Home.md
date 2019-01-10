@@ -6,9 +6,11 @@ It is intended to be played on linux or macos.
 
 ## Getting started
 
-First, clone the repository: `git clone https://github.com/pigcoder3/Text-Fighter.git`
+First, make sure you have the latest (recommended) version of [java](https://www.java.com/en/) installed.
 
-Go to the repository: `cp Text-Fighter`
+Clone the repository: `git clone https://github.com/pigcoder3/Text-Fighter.git`
+
+Go to the repository: `cd Text-Fighter`
 
 Then launch the game: `./run.sh --compile`
 
