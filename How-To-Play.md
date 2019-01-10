@@ -6,7 +6,7 @@ The prompt is, by default, a green ' > ' (Angle bracket).
 ## Interacting
 
 The player must choose from the list of choices given in the interface and supply the game with appropriate arguments.  
-The usage of each choice is accompanied the usage (eg. "- newGame <name>").
+Each choice is accompanied by its usage (eg. "usage - newGame <name>").
 
 ## Output
 
