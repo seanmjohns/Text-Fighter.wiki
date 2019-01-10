@@ -9,6 +9,9 @@ To test any packs you make, all you need to do is specify them in the packs file
 # Table of Contents
 
  - [General Methods](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Methods)
+   - [Basic Parts](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#basic-parts)
+   - [Different Types](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#different-types)
+   - [Arguments](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Arguments)
  - [Mod Packs](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Mod-Packs)
  - [Interface Packs](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Interface-Packs)
    - [Tags](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#tags)
@@ -21,6 +24,8 @@ All `methods` of all pack types (eg. methods, requirements, enemy actions, preme
 
 Methods are a basic building block of packs. Different kinds function almost the same
 
+### Basic Parts
+
 The basic parts of methods are `method`, `class`, `field`, `fieldclass`, `arguments`, and `argumentTypes`.
 
 `method` stores the method that is used.  
@@ -30,6 +35,8 @@ The basic parts of methods are `method`, `class`, `field`, `fieldclass`, `argume
 `arguments` are the arguments that are given to the methods.  
 `argumentTypes` are the `arguments` types so that the game knows what method you are talking about.
 
+### Different Types
+
 Premethod and postmethod methods are created just like regular methods. Premethods are executed when their enemy is created (If it is part of an enemy), or when the player moves to a certain location (If it is part of a location) if the requirements are met.
 
 Reward methods have an extra key: `chance`. It is the probability that the method will execute (The probability that the reward is received). The `chance` is 1 - 100, so `100` would be 100%, `50` would be 50%, and `1` would be 1%. Reward methods do not have requirements.
@@ -37,6 +44,18 @@ Reward methods have an extra key: `chance`. It is the probability that the metho
 Requirement methods do not have extra keys. They are tested to determine if something can be used (eg. enemy, method).
 
 Enemyaction methods are invoked at a random chance. They chance that an action is invoked decreases when there are more actions. One action is autmatically possible: attack. It invokes the damage method in player with the amount of strength the enemy has.  
+
+### Arguments
+
+`Arguments` are basic keys of methods.
+
+They can hold 4 types of arguments: `integer`, `string`, `boolean`, and a special type `null`.
+
+Each argument corresponds with an element in the `argumentTypes` array, which tells the game what type the argument is.
+
+#### The Null Type
+
+The null type is special because it is specified in a specific way. To put the `null` type in the arguments array, put `%null%`. Do not change the ArgumentTypes array, this should match with the corresponding method.
 
 ## Mod Packs
 
