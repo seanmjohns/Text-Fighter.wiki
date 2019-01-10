@@ -16,7 +16,7 @@ After compiling the game for the first time, you dont need to compile again (Unl
 
 [How To Play](https://github.com/pigcoder3/Text-Fighter/wiki/How-To-Play)
 
-## Topics
+## Table of Contents
 
  - [Launching The Game](https://github.com/pigcoder3/Text-Fighter/wiki/Launching-the-Game)
  - [How To Play](https://github.com/pigcoder3/Text-Fighter/wiki/How-To-Play)
