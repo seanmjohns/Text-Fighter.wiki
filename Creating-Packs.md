@@ -53,7 +53,19 @@ They can hold 4 types of arguments: `integer`, `string`, `boolean`, and a specia
 
 Each argument corresponds with an element in the `argumentTypes` array, which tells the game what type the argument is.
 
-#### The Null Type
+#### Special types
+
+Special types have reserved character patterns that should not be used if they are not used for their intended purpose
+
+##### Placeholders
+
+Placeholders are intended to be inputted by the user. Any argument that is not specified (And has a corresponding argumentType) needs to have a place holder
+
+Syntax: `%ph%`
+
+They are put inside the arguments array like all 
+
+##### The Null Type
 
 The null type is special because it is put into the pack files in a specific way. To put the `null` type in the arguments array, put `%null%`. Do not change the ArgumentTypes array, this should match with the corresponding method. Note that the null type cannot be entered by the user.
 
@@ -66,7 +78,7 @@ They change the basic functionality of the game.
 
 `interfaces` array is an array of the locations that are displayed. They are displayed in order of appearance in the file. The choices interface or a parody of it must be in the interfaces array.
 
-`choices` array is an array of all the choices the user can make at the location. It is possible (and very likely) that not all choices will be available at once because the requirements determine if the choice is available.
+`choices` array is an array of all the choices the user can make at the location. It is possible (and very likely) that not all choices will be available at once because the requirements determine if the choice is available. There does not have to be any choices in this array because the quit choice is already added.
 
 `requirements` are methods. They have an extra key: `neededBoolean`. These work just like the methods of the choices, except that the player does not input arguments. `neededBoolean` stores the boolean that is needed for the requirement to be met. You can have as many requirements as you like.
 
