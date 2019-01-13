@@ -357,6 +357,47 @@ An Example of an enemy. The example is of the man enemy, the first enemy added t
 }
 ```
 
+## Achievement Packs
+
+Achievement packs hold achievements. Achievements are tested every time the user enters a choice.  
+They reward the user with things like experience, coins, and anything that the player can obtain.
+
+The `name` stores the name of the achievement
+The `requirements` array stores the requirements that are run to see if the player has earned the achievement.  
+The `rewards` array hold the reward methods that are run when the user earns the achievement.  
+
+Example of the 'magician' achievement (When the player gains the ManaPouch). It rewards the user with 100 experience:
+
+```json
+{
+
+    "name" : "magician",
+
+    "requirements" : [
+        {
+            "method" : "isCarryingSpecialItem",
+            "class" : "org.textfighter.Player",
+            "field" : "player",
+            "fieldclass" : "org.textfighter.TextFighter",
+            "arguments" : ["ManaPouch"],
+            "argumentTypes" : ["0"]
+        }
+    ],
+
+    "Rewards" : [
+        {
+            "method" : "increaseExperience",
+            "class" : "org.textfighter.Player",
+            "field" : "player",
+            "fieldclass" : "org.textfighter.TextFighter",
+            "arguments" : ["100"],
+            "argumentTypes" : ["0"]
+        }
+    ]
+
+}
+```
+
 ## Omit.txt Files
 
 Omit files omit enemies, locations, and interfaces with names specified in the file.
