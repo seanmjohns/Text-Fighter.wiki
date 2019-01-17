@@ -22,7 +22,7 @@ All `methods` of all pack types (eg. methods, requirements, enemy actions, preme
 
 ## Methods
 
-Methods are a basic building block of packs. Different kinds function almost the same
+Methods are a basic building block of packs. Different kinds function almost the same.
 
 ### Basic Parts
 
@@ -49,9 +49,10 @@ Enemyaction methods are invoked at a random chance. They chance that an action i
 
 `Arguments` are basic keys of methods.
 
-They can hold 4 types of arguments: `integer`, `string`, `boolean`, and a special type `null`.
+They can hold 4 types of arguments: `integer`, `string`, `boolean`, `methods`, and a special type `null`.
 
-Each argument corresponds with an element in the `argumentTypes` array, which tells the game what type the argument is.
+Each argument corresponds with an element in the `argumentTypes` array, which tells the game what type the argument is.  
+Methods that are arguments work just like regular methods. They can also contain methods (and those methods can contain methods, and so on). The return type of the method should match the argumentType that it corresponds with.
 
 #### Special types
 
