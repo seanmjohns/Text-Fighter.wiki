@@ -363,7 +363,7 @@ An Example of an enemy. The example is of the man enemy, the first enemy added t
 Achievement packs hold achievements. Achievements are tested every time the user enters a choice.  
 They reward the user with things like experience, coins, and anything that the player can obtain.
 
-The `name` stores the name of the achievement
+The `name` stores the name of the achievement.  
 The `requirements` array stores the requirements that are run to see if the player has earned the achievement.  
 The `rewards` array hold the reward methods that are run when the user earns the achievement.  
 
