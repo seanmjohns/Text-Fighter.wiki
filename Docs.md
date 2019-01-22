@@ -1,7 +1,7 @@
 # Explains the classes, methods, and fields in the game's code
 
 ## Table of Contents - ADD LINKS LATER
- - [TextFighter](https://github.com/pigcoder3/Text-Fighter/wiki/Docs--%28In-progress-of-Writing%29#class-textfighter)
+ - [TextFighter](https://github.com/pigcoder3/Text-Fighter/wiki/Docs#class-textfighter)
 
 ## Class TextFighter
 
@@ -131,7 +131,7 @@ Returns the version
 
 #### `getVersion()`
 
-Returns the version (The version field). - ADD LINK TO VERSION
+Returns the version (The [version](https://github.com/pigcoder3/Text-Fighter/wiki/Docs--(In-progress-of-Writing)#public-static-file-versionfile) field). - ADD LINK TO VERSION
 
 #### `public static boolean loadResources()`
 
@@ -375,6 +375,10 @@ Does literally nothing.
 
 ### Fields
 
+All of the default variables can be changed by mod packages (ADD A LINK)
+
 #### `static void defaultLevel`
+
+Set to 1 by defalult
 
 Stores the default level.  
