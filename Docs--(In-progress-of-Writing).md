@@ -370,3 +370,11 @@ Determines if the game is being run in pack test mode.
 #### `public static void doNothing()`
 
 Does literally nothing.
+
+## Class Player
+
+### Fields
+
+#### `static void defaultLevel`
+
+Stores the default level.  
