@@ -131,7 +131,7 @@ Returns the version
 
 #### `getVersion()`
 
-Returns the version (The [version](https://github.com/pigcoder3/Text-Fighter/wiki/Docs--(In-progress-of-Writing)#public-static-file-versionfile) field). - ADD LINK TO VERSION
+Returns the version (The [version](https://github.com/pigcoder3/Text-Fighter/wiki/Docs--(In-progress-of-Writing)#public-static-file-versionfile) field).
 
 #### `public static boolean loadResources()`
 
@@ -225,7 +225,7 @@ The game then loads each item by type and puts them into their respective array 
 
 Does not return if failed because config is not fatal if it fails to load.
 
-The game loads the pack that is specified in the `packFile` - ADD A LINK!
+The game loads the pack that is specified in the `[packFile](https://github.com/pigcoder3/Text-Fighter/wiki/Docs#public-static-file-packfile)`
 
 Then it loads the colors from the `display` file.
 
@@ -257,7 +257,7 @@ The game writes all of the game values to a save file.
 
 #### `public static void addSave(String name)`
 
-Adds the name to the saves (ADD A LINK) array field.
+Adds the name to the [saves](https://github.com/pigcoder3/Text-Fighter/wiki/Docs#public-static-arrayliststring-saves) array field.
 
 #### `public static void removeSave(String name)`
 
@@ -265,11 +265,11 @@ Removes a save from the save array and removes the save file given.
 
 #### `public static boolean areThereAnySaves()`
 
-Calls the getSaveFiles() (ADD A LINK) method and determines if the array it returns is empty.
+Calls the `[getSaveFiles()](https://github.com/pigcoder3/Text-Fighter/wiki/Docs#public-static-arrayliststring-getsavefiles)` method and determines if the array it returns is empty.
 
 #### `public static ArrayList<String> getSaveFiles()`
 
-Iterates through the save directory and sets the saves (ADD A LINK) arraylist to the output.
+Iterates through the save directory and sets the `[saves](https://github.com/pigcoder3/Text-Fighter/wiki/Docs#public-static-arrayliststring-saves)` arraylist.
 
 Returns all of the saves it finds.
 
@@ -281,13 +281,13 @@ Returns all of the outputs of the current locations possible choices.
 
 Filters the possible enemies based on their levelRequirements and Requirement methods.
 
-Sets the possibleEnemies (ADD A LINK) arraylist field.
+Sets the `[possibleEnemies](https://github.com/pigcoder3/Text-Fighter/wiki/Docs#public-static-arraylistenemy-possibleenemies)` arraylist field.
 
 #### `public static void sortEnemies()`
 
-Sorts the enemies by their difficulty.
+Sorts the enemies by their difficulty (from highest to lowest).
 
-Sets the enemies (ADD A LINK) arraylist field.
+Sets the `[enemies](https://github.com/pigcoder3/Text-Fighter/wiki/Docs#public-static-arraylistenemy-possibleenemies) arraylist` field.
 
 #### `public static ArrayList<String> getPossibleEnemyOutputs()`
 
@@ -375,7 +375,7 @@ Does literally nothing.
 
 ### Fields
 
-All of the default variables can be changed by mod packages (ADD A LINK)
+All of the default variables can be changed by [mod packages](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs)
 
 #### `static void defaultLevel`
 
