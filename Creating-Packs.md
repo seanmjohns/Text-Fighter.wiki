@@ -399,6 +399,67 @@ Example of the 'magician' achievement (When the player gains the ManaPouch). It 
 }
 ```
 
+## default values
+
+The file that the values are stored in is called `defaultValues`
+
+default values files set game default values.
+
+The values can be put in at any order.
+
+Syntax: `"key" : "value"`
+
+Example: `"playerCoins" : "10"`
+
+All Values:
+
+Player Values:
+player default coins: `playerCoins`.  
+player default magic: `playerMagic`.  
+player default metal scraps: `playerMetalscraps`.  
+player default strength: `playerStrength`.  
+player default health: `playerHp`.  
+player default max health: `playerMaxhp`.  
+player default health potions: `playerHealthPotions`.  
+player default strength potions: `playerStrengthPotions`.  
+player default invinsibility potions: `playerInvinsiblityPotions`.  
+default health that health potions give: `playerHpHealthPotionsGive`.  
+default number of double strength turns that strength potions give: `playerTurnsStrengthPotionsGive`.   
+default number of invincible turns that invincibility potions give: `playerTurnsInvincibilityPotionsGive`.  
+default number of turns with double strength that the player has when the game starts: `playerTurnsWithStrengthLeft`.  
+default number of turns with invincibility that the player has when the game starts: `playerTurnsWithInvincibilityLeft`.  
+
+Enemy Values:
+enemy default name: `enemyName`.  
+enemy default health: `enemyHp`.  
+enemy default max health: `enemyMaxhp`.  
+enemy default strength: `enemyStrength`.  
+enemy default level requirement: `enemyLevelRequirement`.  
+
+Item Values:
+item default name: `itemName`.  
+item default description: `itemDescription`.  
+
+Weapon values:
+weapon default name: `weaponName`.
+weapon default description: `weaponDescription`.  
+weapon default damage: `weaponDamage`.  
+weapon default critical hit chance: `weaponCritChance`.
+weapon default miss chance: `weaponMissChance`.
+
+Armor Values:
+armor default name: `armorName`.
+armor default description: `armorDescription`.
+armor default protection amount: `armorProtectionAmount`.
+
+Tool Values:
+tool default name: `toolName`.
+tool default description: `toolDescription`.
+
+Special Item Values:
+special item default name: `specialItemName`.
+special item default description: `specialItemDescription`.
+
 ## Omit.txt Files
 
 Omit files omit enemies, locations, and interfaces with names specified in the file.
