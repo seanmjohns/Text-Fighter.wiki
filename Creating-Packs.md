@@ -8,6 +8,7 @@ To test any packs you make, all you need to do is specify them in the packs file
 
 # Table of Contents
 
+ - [Mod Package Structure](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Mod-Package-Structure)
  - [General Methods](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Methods)
    - [Basic Parts](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#basic-parts)
    - [Different Types](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#different-types)
@@ -16,9 +17,38 @@ To test any packs you make, all you need to do is specify them in the packs file
  - [Interface Packs](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Interface-Packs)
    - [Tags](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#tags)
  - [Enemy Packs](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Enemy-Packs)
+ - [Items](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Items)
+ - [Default Values](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Default-Values)
  - [Omit Files](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#omittxt-files)
 
 All `methods` of all pack types (eg. methods, requirements, enemy actions, premethods, postmethods, rewardmethods) are restricted to String, int and boolean types. They correspond with 0, 1, and 2.  
+
+## Mod Pack Structure
+
+Make sure that the directory names use the correct case.
+
+```
+PackageName
+  - defaultValues.json
+  - achievements
+    - ...
+  - enemies
+    - ...
+  - items
+    - armor
+      - ...
+    - specialitems
+      - ...
+    - tools
+      - ...
+    - weapons
+      - ...
+  - locations
+    - ...
+  - interfaces
+    - tags.json
+    - ...
+```
 
 ## Methods
 
@@ -399,7 +429,44 @@ Example of the 'magician' achievement (When the player gains the ManaPouch). It 
 }
 ```
 
-## default values
+## Items
+
+You can create your own items for use in the game. There are 4 different types: armor, weapons, special items, and tools.
+
+Each type has their own values. Each value needs to have the correct type for the game.  
+
+### Weapons
+
+String `name` - The name of the weapon.  
+String `description` - A description of the weapon.  
+int `damage` - The amount of damage that the weapon does.  
+int `critchance` - The chance for a critical hit. Example: 50 is 50%, 79 is 79%.  
+int `misschance` - The chance that the attack will miss. See the above example.
+
+### Armor
+
+String `name` - The name of the armor.  
+String `description` - A description of the armor.  
+double `protectionamount` - The amount of protection the armor gives. Example: 2.5 . Protection can go up to 100 over all armor.
+
+### Tools
+
+String `name` - The name of the tool.
+String `description` - A description of the tool.
+
+### SpecialItems
+
+String `name` - The name of the specialitem.
+String `description` - A description of the specialitem.
+
+Example:
+```json Sword.json
+{
+   
+
+}
+
+## Default Values
 
 The file that the values are stored in is called `defaultValues`
 
