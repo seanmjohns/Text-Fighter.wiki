@@ -422,7 +422,7 @@ player default health: `playerHp`.
 player default max health: `playerMaxhp`.  
 player default health potions: `playerHealthPotions`.  
 player default strength potions: `playerStrengthPotions`.  
-player default invinsibility potions: `playerInvinsiblityPotions`.  
+player default invincibility potions: `playerInvinciblityPotions`.  
 default health that health potions give: `playerHpHealthPotionsGive`.  
 default number of double strength turns that strength potions give: `playerTurnsStrengthPotionsGive`.   
 default number of invincible turns that invincibility potions give: `playerTurnsInvincibilityPotionsGive`.  
