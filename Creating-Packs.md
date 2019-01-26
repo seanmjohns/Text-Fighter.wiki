@@ -29,7 +29,14 @@ Make sure that the directory names use the correct case.
 
 ```
 PackageName
-  - defaultValues.json
+  - defaultvalues
+    - player.json
+    - enemy.json
+    - item.json
+    - weapon.json
+    - armor.json
+    - tool.json
+    - specialitem.json
   - achievements
     - ...
   - enemies
@@ -46,8 +53,9 @@ PackageName
   - locations
     - ...
   - interfaces
-    - tags.json
     - ...
+  - tags
+    - tags.json
 ```
 
 ## Methods
@@ -273,11 +281,11 @@ Example:
 }
 ```
 
-### Tags
+## Tags
 
 Tags are strings inside of interface arrays that call a function that returns a String, int, or ArrayList<String>. If it does not, then it is omitted. The returned Object is placed into the interface at the place where the tag is, and the tag is removed.
 
-Custom tags are stored in the tags.json file in an interface pack.
+Custom tags are stored in the tags.json file in the `tags` directory.
 
 Tags are enclosed in angle brackets "<>"
 
