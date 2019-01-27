@@ -4,7 +4,7 @@ Packs can easily be created by anyone with no programming required (Except some 
 
 A good way to learn the syntax of these packs is to look at the defaults. They are located in `src/main/res/`. Note that the tags are not located in the interfaces directory in the default packs, but they should be in all other packs.
 
-To test any packs you make, all you need to do is specify them in the packs file (see [config](https://github.com/pigcoder3/Text-Fighter/wiki/Configuration#Packs)) and execute the run command with the `--test` option . If you get any PackErrors, you have made a mistake. If you wish to test the default pack too, run `./run.sh --test --defaultpackmsgs`.
+To test any packs you make, all you need to do is specify them in the packs file (see [config](https://github.com/pigcoder3/Text-Fighter/wiki/Configuration#Packs)) and execute `make` with the `test` option . If you get any PackErrors, you have made a mistake.
 
 # Table of Contents
 
