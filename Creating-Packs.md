@@ -468,13 +468,6 @@ String `description` - A description of the tool.
 String `name` - The name of the specialitem.
 String `description` - A description of the specialitem.
 
-Example:
-```json Sword.json
-{
-   
-
-}
-
 ## Default Values
 
 The file that the values are stored in is called `defaultValues`
@@ -558,6 +551,7 @@ Example of a player custom values file (It only has one custom value but you can
 
     }
 }
+```
 
 ## Omit.txt Files
 
