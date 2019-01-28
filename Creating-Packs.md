@@ -30,6 +30,14 @@ Make sure that the directory names use the correct case.
 
 ```
 PackageName
+  - customVariables
+    - player.json
+    - enemy.json
+    - item.json
+    - weapon.json
+    - armor.json
+    - tool.json
+    - specialitem.json
   - defaultvalues
     - player.json
     - enemy.json
