@@ -552,6 +552,7 @@ Example of a player custom values file (It only has one custom value but you can
     }
 }
 ```
+(Ignore the red thing that indicates a syntax error, it is still fine.)
 
 ## Omit.txt Files
 
