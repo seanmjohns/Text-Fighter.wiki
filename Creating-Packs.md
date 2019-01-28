@@ -19,6 +19,7 @@ To test any packs you make, all you need to do is specify them in the packs file
  - [Enemy Packs](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Enemy-Packs)
  - [Items](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Items)
  - [Default Values](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Default-Values)
+ - [Custom Values](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Custom-Values)
  - [Omit Files](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#omittxt-files)
 
 All `methods` of all pack types (eg. methods, requirements, enemy actions, premethods, postmethods, rewardmethods) are restricted to String, int and boolean types. They correspond with 0, 1, and 2.  
@@ -534,6 +535,29 @@ tool default description: `toolDescription`.
 Special Item Values:
 special item default name: `specialItemName`.
 special item default description: `specialItemDescription`.
+
+## Custom Values
+
+Custom values allow you to create new variables.
+
+They are specific to armor, weapons, tools, specialitems, the player, or enemies.
+
+They are located in the `rootOfPack/customVariables/` directory.
+
+`name` stores the name that the game uses to access the custom variable.  
+`value` stores the value of the variable.  
+`valueType` stores a class that represents the class of the variable.
+
+Example of a player custom values file (It only has one custom value but you can have more):
+```json
+{
+    {
+        "name" : "throwingKnives",
+        "value" : "1",
+        "valueType" : "int"
+
+    }
+}
 
 ## Omit.txt Files
 
