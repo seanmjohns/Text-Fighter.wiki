@@ -77,10 +77,10 @@ The basic parts of methods are `method`, `class`, `field`, `fieldclass`, `argume
 
 `method` stores the method that is used.  
 `class` stores the class that contains the `method`.  
-`field` stores the field that the function acts upon. Not required.  
-`fieldclass` stores that class that contains the `field`. Not required if field not given.
+`field` stores the field that the function acts upon. Fields can also be methods (That contain the same parts as normal methods) that generally return things like elements inside an array (Like the player's inventory). If the field is a method, then the fieldclass should not be given.  
+`fieldclass` stores that class that contains the `field`.  
 `arguments` are the arguments that are given to the methods.  
-`argumentTypes` are the `arguments` types so that the game knows what method you are talking about.
+`argumentTypes` are the `arguments` types so that the game knows what method you are talking about.  
 
 ### Different Types
 
