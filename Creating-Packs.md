@@ -8,7 +8,7 @@ To test any packs you make, all you need to do is specify them in the packs file
 
 # Table of Contents
 
- - [Mod Package Structure](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Mod-Package-Structure)
+ - [Mod Package Structure](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Mod-Pack-Structure)
  - [General Methods](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Methods)
    - [Basic Parts](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#basic-parts)
    - [Different Types](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#different-types)
