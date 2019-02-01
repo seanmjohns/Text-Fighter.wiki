@@ -19,14 +19,10 @@ True when the `run.sh` script is executed with the `--test` option.
 
 True when the game is loading resources from a pack (Not the default pack) in the resource loading methods.
 
-#### `public static boolean defaultpackmsgs`
-
-True when the game is running in test pack mode and `run.sh` is run with `--defaultpackmsgs` option.  
-Does not do anything if `run.sh` is not run with `--test`.
-
 #### `public static File versionFile`
 
 The file that stores the version (VERSION.txt).
+Set to `new File("../../../VERSION.txt")`
 
 #### `public static String version`
 
@@ -43,6 +39,7 @@ Stores the player instance.
 #### `public static Enemy currentEnemy`
 
 Stores the current enemy.
+Set to 'new Enemy()'
 
 #### `public static File currentGameFile`
 
@@ -51,6 +48,7 @@ Stores the file that the save is located in.
 #### `public static String output`
 
 The string that stores the output of player actions.
+Set to `""`
 
 #### `public static File packUsed`
 
@@ -116,6 +114,14 @@ Stores all the tools.
 
 True if a game variable that is stored in the save file is changed (If it needs to be saved).
 
+#### `public static <CustomVariable> playerCustomVariables, enemyCustomVariables, toolCustomVariables, armorCustomVariables, weaponCustomVariables, specialitemCustomVariables`
+
+Hold the custom variables of each type of thing respectively. Each type is passed their respective array to their constructor.
+
+#### `public static (respective type) getWeaponByName(String name), getArmorByName(String name), getToolByName(String name), getSpecialItemByName(String name), getEnemyByName(String name)
+
+Returns the item of the name given from the respective item array.
+
 ### Methods
 
 #### `public static void addToOutput(String msg)`
@@ -137,7 +143,7 @@ Returns the version (The [version](https://github.com/pigcoder3/Text-Fighter/wik
 
 Sets all of the resource files and directories.
 
-Loads config, then custom default values, loads all of the resources in the following order: items, parsing tags, interfaces, locations, enemies, achievements.
+Loads config, then custom default values, then custom variables loads all of the resources in the following order: items, parsing tags, interfaces, locations, enemies, achievements.
 
 Then it determines if the saves directory exists. If not, try to make a new one. If it cant do that, return false.
 
@@ -205,7 +211,7 @@ Does the same as above in finding if a mod is to be loaded from, but NOT to find
 
 The game then loads the tags and their methods.
 
-#### `public static boolean achievements`
+#### `public static boolean loadAchievements`
 
 returns `true` if location loading was successful (To a non-fatal extent).
 
@@ -220,6 +226,12 @@ returns `true` if location loading was successful (To a non-fatal extent).
 Does the same as above in finding if a mod is to be loaded from and finding things to be omitted.
 
 The game then loads each item by type and puts them into their respective array fields of the TextFighter class.
+
+#### `public static boolean loadCustomVariables`
+
+returns false if it fails to load the custom variables
+
+Loads the custom variables from the specified modpack(If there is one) then the default pack.
 
 #### `public static void loadConfig()`
 
@@ -263,20 +275,6 @@ Adds the name to the [saves](https://github.com/pigcoder3/Text-Fighter/wiki/Docs
 
 Removes a save from the save array and removes the save file given.
 
-#### `public static boolean areThereAnySaves()`
-
-Calls the `[getSaveFiles()](https://github.com/pigcoder3/Text-Fighter/wiki/Docs#public-static-arrayliststring-getsavefiles)` method and determines if the array it returns is empty.
-
-#### `public static ArrayList<String> getSaveFiles()`
-
-Iterates through the save directory and sets the `[saves](https://github.com/pigcoder3/Text-Fighter/wiki/Docs#public-static-arrayliststring-saves)` arraylist.
-
-Returns all of the saves it finds.
-
-#### `public static ArrayList<String> getChoiceOutputs()`
-
-Returns all of the outputs of the current locations possible choices.
-
 #### `public static void setPossibleEnemies()`
 
 Filters the possible enemies based on their levelRequirements and Requirement methods.
@@ -312,38 +310,6 @@ Returns false if the game is supplied with an invalid enemy.
 Makes the player and the enemy fight each other.
 
 The player makes a choice, then the enemy makes a choice (Randomized, with attack having a guaranteed 50% chance of occurring).
-
-#### `public static int calculateFromTwoIntegers(int value1, String calculation, int value2)`
-
-Returns the output of `value1` `calculation` `value2`.
-
-The calculation must be `+`, `-`, `*`, `/`.
-
-eg. 1 + 2.
-
-#### `public static double calculateFromTwoDoubles(double value1, String comparison, double value2)`
-
-Returns the output of `value1` `calculation` `value2`.
-
-The calculation must be `+`, `-`, `*`, `/`.
-
-eg 1.2 + 2.56
-
-#### `public static variableComparison(String value1, String value2)`
-
-Compares the two values and returns true if they are the same.
-
-#### `public static variableComparison(double value1, String comparison, double value2)`
-
-Compares the two values and returns true if the comparison returns true.
-
-the comparison must be `=`, `<`, `>`, `<=`, `>=`.
-
-#### `public static variableComparison(int value1, String comparison, int value2)`
-
-Compares the two values and returns true if the comparison returns true.
-
-the comparison must be `=`, `<`, `>`, `<=`, `>=`.
 
 #### `public static void playerWins()`
 
@@ -382,3 +348,53 @@ All of the default variables can be changed by [mod packages](https://github.com
 Set to 1 by defalult
 
 Stores the default level.  
+
+## Class PackMethods
+
+### Methods
+
+#### `public static boolean areThereAnySaves()`
+
+Calls the [getSaveFiles()](https://github.com/pigcoder3/Text-Fighter/wiki/Docs#public-static-arrayliststring-getsavefiles) method and determines if the array it returns is empty.
+
+#### `public static ArrayList<String> getSaveFiles()`
+
+Iterates through the save directory and sets the [saves](https://github.com/pigcoder3/Text-Fighter/wiki/Docs#public-static-arrayliststring-saves) arraylist.
+
+Returns all of the saves it finds.
+
+#### `public static ArrayList<String> getChoiceOutputs()`
+
+Returns all of the outputs of the current locations possible choices.
+
+#### `public static int calculateFromTwoIntegers(int value1, String calculation, int value2)`
+
+Returns the output of `value1` `calculation` `value2`.
+
+The calculation must be `+`, `-`, `*`, `/`.
+
+eg. 1 + 2.
+
+#### `public static double calculateFromTwoDoubles(double value1, String comparison, double value2)`
+
+Returns the output of `value1` `calculation` `value2`.
+
+The calculation must be `+`, `-`, `*`, `/`.
+
+eg 1.2 + 2.56
+
+#### `public static variableComparison(String value1, String value2)`
+
+Compares the two values and returns true if they are the same.
+
+#### `public static variableComparison(double value1, String comparison, double value2)`
+
+Compares the two values and returns true if the comparison returns true.
+
+the comparison must be `=`, `<`, `>`, `<=`, `>=`.
+
+#### `public static variableComparison(int value1, String comparison, int value2)`
+
+Compares the two values and returns true if the comparison returns true.
+
+the comparison must be `=`, `<`, `>`, `<=`, `>=`.
