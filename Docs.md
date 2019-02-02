@@ -677,11 +677,15 @@ returns the value of the (strength)[] - ADD A LINK field.
 
 #### `public void increaseHealthPotions(int a), increaseStrengthPotions(int a), increaseInvincibilityPotions(int a)`
 
-Increases the respective potion type by the amount given. If the amount of potions the player has is less than 0, then it is set to 0.
+Increases the respective potion type by the amount given. If the amount of that potion type the player has is less than 0, then it is set to 0.
 
 #### `public void decreaseHealthPotions(int a), decreaseStrengthPotions(int a), decreaseInvincibilityPotions(int a)`
 
-Decreases the respective potion type by the amount given. If the amount of potions the player has is less than 0, then it is set to 0.
+Decreases the respective potion type by the amount given. If the amount of that potion type the player has is less than 0, then it is set to 0.
+
+#### `public void setHealthPotions(int a), setStrengthPotions(int a), setInvincibilityPotions(int a)`
+
+Sets the respective potion to the value given. If the amount of that potion type the player has is less than 0, then it is set to 0.
 
 #### `public int getHealthPotions(), getStrengthPotions, getInvincibilityPotions`
 
@@ -699,7 +703,196 @@ Set (turnsWithStrengthLeft)[] - ADD A LINK to (turnsStrengthPotionsGive)[] - ADD
 
 Does not actually change the (strength)[] - ADD A LINK value, but doubles the strength value given to the enemy's (damaged)[] - ADD A LINK method.
 
-#### `public void useInvincibiltyPotion()
+#### `public void useInvincibilityPotion()`
+
+Set (turnsWithInvincibilityLeft)[] - ADD A LINK to (turnsInvincibilityPotionsGive)[] - ADD A LINK.
+
+This will make the player immune to taking damage.
+
+#### `public void increaseTurnsWithInvincibility(int a), increaseTurnsWithStrength(int a)`
+
+Increases their respective values by the value given. If the new value is less than 0, then it is set to 0.
+
+#### `public void decreaseTurnsWithInvincibility(int a), decreaseTurnsWithStrength(int a)`
+
+Decreases their respective values by the value given. If the new value is less than 0, then it is set to 0.
+
+#### `public int getTurnsWithStrengthLeft(), getTurnsWithInvincibilityLeft()`
+
+returns their respective values.
+
+#### `public void setTurnsWithStrengthLeft(int a), setTurnsWithInvincibilityLeft(int a)`
+
+Sets their respective values to the values given. If the new value is less than 0, then it is set to 0.
+
+#### `public int getLevel()`
+
+returns the player's current (level)[] - ADD A LINK.
+
+#### `public void increaseLevel(int a)`
+
+Increases the (level)[] - ADD A LINK by the amount given. If the new (level)[] - ADD A LINK is less than 1, then it is set to 1.
+
+#### `public void decreaseLevel(int a)`
+
+Decreases the (level)[] - ADD A LINK by the amount given. If the new (level)[] - ADD A LINK is less than 1, then it is set to 1.
+
+#### `public int getExperience()`
+
+Returns the player's current (experience)[] - ADD A LINK.
+
+#### `public void increaseExperience(int a)`
+
+Increases the (experience)[] - ADD A LINK by the amount given. If the new (experience)[] - ADD A LINK is less than 1, then it is set to 1.
+
+The game checks to see if the player leveled up ((checkForLevelUp))[] - ADD A LINK
+
+#### `public void decreaseExperience(int a)`
+
+Decreases the (experience)[] - ADD A LINK by the amount given. If the new (experience)[] - ADD A LINK is less than 1, then it is set to 1.
+
+
+#### `public boolean checkForLevelUp()`
+
+returns false if the player does not have enough experience (must be greater than level*10+100).
+
+If true, reset the player's experience to 0, increase the player's level, and tell the player that they have leveled up.
+
+#### `public int getScore()`
+
+returns the player's current (score)[] - ADD A LINK
+
+#### `public void increaseScore(int a)`
+
+increases (score)[] - ADD A LINK by the amount specified. The player's score can go below 0.
+
+#### `public void decreaseScore(int a)`
+
+decreases (score)[] - ADD A LINK by the amount specified. The player's score can go below 0.
+
+#### `public int getHp()`
+
+returns the player's current (hp)[] - ADD A LINK
+
+#### `public int damaged(int a, String customString)`
+
+If the player is invincible right now, then tell the player and don't do any damage.
+
+The game outputs the customString (A string outputted alongside the default output).
+
+The player's (health)[] - ADD A LINK is decreased by a/(totalProtection)[] - ADD A LINK.
+
+If the player's hp goes below 0, then it is set to 0.
+
+#### `public void health(int a)`
+
+Increases the player's (health)[] - ADD A LINK by the amount given.
+
+If the player's hp goes below 0 (Because of a negative input), then it is set to 0.
+
+#### `public int getMaxHp()`
+
+returns the player's (maxhp)[] - ADD A LINK.
+
+#### `public void setMaxHp()`
+
+Sets the player's (maxhp)[] - ADD A LINK. If the maxhp is less than 0, then it is set to 0.
+
+#### `public int getCoins()`
+
+returns the player's (coins)[] - ADD A LINK amount.
+
+#### `public void spendCoins(int a)`
+
+Decreases the player's (coins)[] - ADD A LINK by the amount given. If the value goes below 0, then don't do anything (The coins value should not change).
+
+#### `public void gainCoins(int a)`
+
+Increases the player's (coins)[] - ADD A LINK by the amount given. If the value goes below 0, then set it to 0.
+
+#### `public int getMagic()`
+
+Returns the player's current (magic)[] - ADD A LINK points.
+
+#### `public void spendMagic(int a)`
+
+Decreases the player's (magic)[] - ADD A LINK by the amount given. If the value goes below 0, then don't do anything (The magic value should not change).
+
+#### `public void gainMagic(int a)`
+
+Increases the player's (magic)[] - ADD A LINK by the amount given. If the value goes below 0, then it is set to 0.
+
+#### `public int getMetalScraps()`
+
+Returns the player's (metalScraps)[] - ADD A LINK amount.
+
+#### `public void spendMetalScraps(int a)`
+
+Decreases the player's (metalScraps)[] - ADD A LINK by the amount given. If the value goes below 0, then don't do anything (The magic value should not change).
+
+#### `public void gainMetalScraps(int a)`
+
+Increases the player's (metalScraps)[] - ADD A LINK by the amount given. If the value goes below 0, then don't do anything (The magic value should not change).
+
+#### `public Location getLocation()`
+
+return's the player's current (location)[] - ADD A LINK.
+
+#### `public void setLocation(String loc)`
+
+If loc is null, do nothing.
+
+Sets the player's current (location)[] - ADD A LINK. 
+
+#### `public boolean getGameBeaten()`
+
+returns (gameBeaten)[] - ADD A LINK.
+
+#### `public void setGameBeaten(boolean b)`
+
+Sets (gameBeaten)[] - ADD A LINK to the given value.
+
+#### `public boolean getCanBeHurtThisTurn()`
+
+returns (canBeHurtThisTurn)[] - ADD A LINK.
+
+#### `public void setCanBeHurtThisTurn(boolean b)`
+
+Sets (canBeHurtThisTurn)[] - ADD A LINK to the given value.
+
+#### `public ArrayList<Item> getInventory()`
+
+Returns the player's (inventory)[] - ADD A LINK.
+
+#### `public void addToInventory(String name, String type)`
+
+If either the name or type is null, return false.
+
+Loops through the TextFighter arrayList of the given type (eg. weapon, tool) and adds a clone of the item found with that name to the inventory.
+
+If that item does not exist, it tells the player.
+
+#### `public void removeFromInventory(String name, String type)`
+
+If either the name or type is null, return false.
+
+Loops through the (inventory)[] - ADD A LINK for the item that matches that name and type, then removes the item it finds. If nothing is found, the game tells the player that he/she does not have that item.
+
+#### `public boolean isCarrying(String name, String type)`
+
+If either the name or type is null, return false.
+
+Loops through the (inventory)[] - ADD A LINK looking for an item with the name and type given. If it finds one, return true. If not, return false.
+
+#### `public Item getFromInventory(String name, String type)`
+
+If either the name or type is null, return false.
+
+Loops through the (inventory)[] - ADD A LINK and looks for an item that has the given name and type. If it finds one, return it. If not, tell the user that none was found and return null.
+
+#### `public ArrayList<Achievement> getAchievements()`
+
+returns the (achievements)[] - ADD A LINK array.
 
 ## Class PackMethods
 
