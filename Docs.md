@@ -7,6 +7,8 @@
 
 TextFighter is the class that has the main method and has most of the methods
 
+This class has no constructors.
+
 ### Fields
 
 #### `public static boolean testMode`
@@ -287,14 +289,6 @@ Sorts the enemies by their difficulty (from highest to lowest).
 
 Sets the `[enemies](https://github.com/pigcoder3/Text-Fighter/wiki/Docs#public-static-arraylistenemy-possibleenemies) arraylist` field.
 
-#### `public static ArrayList<String> getPossibleEnemyOutputs()`
-
-Returns all the outputs of the possible enemies.
-
-#### `public static boolean movePlayer(String location)`
-
-Returns `true` if successful.
-
 Moves the player to a new location. Invokes the postmethods of the previous location and the premethods of the new location.
 
 #### `public static boolean invokePlayerInput()`
@@ -338,6 +332,8 @@ Determines if the game is being run in pack test mode.
 Does literally nothing.
 
 ## Class Player
+
+The player is the class of the player.
 
 ### Fields
 
@@ -894,13 +890,69 @@ Loops through the (inventory)[] - ADD A LINK and looks for an item that has the 
 
 returns the (achievements)[] - ADD A LINK array.
 
+### Constructors
+
+#### `Player(int hp, int maxhp, int coins, int magic, int metalScraps, int level, int experience, int score, int healthPotions, int invincibilityPotions, Weapon currentWeapon, boolean gameBeaten, ArrayList<Item> inventory, ArrayList<CustomVariable> customVariables)`
+
+Just sets the fields that correspond with each argument (The names correspond).
+
+Then calls calculateTotalProtection() to set the (totalProtection)[] - ADD A LINK and calls calculateStrength to set (strength)[] - ADD A LINK.
+
+#### `Player(Weapon currentWeapon, ArrayList<CustomVariable> customVariables)`
+
+Sets currentWeapon and customVariables.
+
+#### `Player(ArrayList<CustomVariable> customVariables)
+
+Sets customVariables.
+
+#### `Player()`
+
+Just create a new instance with nothing.
+
 ## Class PackMethods
 
 The PackMethods class is intended to store methods that would most likely be used by mods. 
 
 There are no fields in this class.
 
+There are no constructors for this class.
+
 ### Methods
+
+#### `public static ArrayList<String> getAllItemSimpleOutputsFromInventory(String type)`
+
+If type is null or "all", then it will get all types, otherwise is should be weapon, tool, armor, or special item.
+
+Loops through player inventory and gets the **simple output** of all items it finds of the given type. It returns all of the outputs in an ArrayList<String>.
+
+#### `public static ArrayList<String> getAllItemOutputsFromInventory(String type)`
+
+If type is null or "all", then it will get all types, otherwise is should be weapon, tool, armor, or special item.
+
+Loops through player inventory and gets the **output** of all items it finds of the given type. It returns all of the outputs in an ArrayList<String>.
+
+#### `public static ArrayList<String> getAllItemSimpleOutputs(String type)`
+
+If type is null or "all", then it will get all types, otherwise is should be weapon, tool, armor, or special item.
+
+Loops through the arrayList in TextFighter of the given type and gets the **simple output** of all items in it. It returns all of the outputs in an ArrayList<String>.
+
+#### `public static ArrayList<String> getAllItemOutputs(String type)`
+
+If type is null or "all", then it will get all types, otherwise is should be weapon, tool, armor, or special item.
+
+Loops through the arrayList in TextFighter of the given type and gets the **output** of all items in it. It returns all of the outputs in an ArrayList<String>.
+
+#### `public static String getOutputByNameAndType(String name, String type)`
+
+If type or name is null, returns a null string.
+
+Loops through the arrayList in TextFighter of the given type and gets the **output** of the item that matches the name given.
+
+#### `public static ArrayList<String> getChoiceOutputs()`
+
+Gets the player's current (location)[] - ADD A LINK and gets the output of all of the possible choices and returns them in a String ArrayList.
 
 #### `public static boolean areThereAnySaves()`
 
@@ -910,11 +962,27 @@ Calls the [getSaveFiles()](https://github.com/pigcoder3/Text-Fighter/wiki/Docs#p
 
 Iterates through the save directory and sets the [saves](https://github.com/pigcoder3/Text-Fighter/wiki/Docs#public-static-arrayliststring-saves) arraylist.
 
+#### `public static void setPossibleEnemies()`
+
+Loops through the (enemies)[] - ADD A LINK array and determines if the requirements are met for each enemy. If all requirements are met for an enemy it is added to an arrayList that the (possibleEnemies)[] - ADD A LINK array is set to at the end of the method.
+
 Returns all of the saves it finds.
 
-#### `public static ArrayList<String> getChoiceOutputs()`
+#### `public static ArrayList<String> getPossibleEnemyOutputs()`
 
-Returns all of the outputs of the current locations possible choices.
+Returns all the outputs of the possible enemies.
+
+#### `public static boolean movePlayer(String location)`
+
+Returns `true` if successful.
+
+#### `public static boolean movePlayer(String location)`
+
+returns false if failed to move the player.
+
+If location is null, then return false.
+
+loops through the (locations)[] - ADD A LINK arrayList in (TextFighter)[] - ADD A LINK and sets the player's (location)[] - ADD A LINK to the one it finds (using (Player.setLocation()[] - ADD A LINK). Before it sets the new one, it invokes any premethods of the current location, then sets the new location, then invokes premethods of the new location.
 
 #### `public static int calculateFromTwoIntegers(int value1, String calculation, int value2)`
 
@@ -947,3 +1015,127 @@ the comparison must be `=`, `<`, `>`, `<=`, `>=`.
 Compares the two values and returns true if the comparison returns true.
 
 the comparison must be `=`, `<`, `>`, `<=`, `>=`.
+
+## Class CustomVariable
+
+Custom variables are useful for creating new game mechanics that would require fields in the classes themselves such as new currencies.
+
+CustomVariable ArrayLists are in the classes of all types of items, Enemy, and Player.
+
+### Fields
+
+#### `private String name`
+
+Set to null.
+
+Stores the name of the variable which is how it is accessed.
+
+#### `private Object value`
+
+Set to null.
+
+Stores the value of the variable.
+
+#### `private Class valueType`
+
+Set to null.
+
+Stores the class of the value.
+
+#### `private boolean inOutput`
+
+Set to false.
+
+Stores whether or not the variable is displayed in the output of an item/enemy.
+
+#### `private boolean isSaved`
+
+Set to false.
+
+Stores whether or not the variable's value should be stored in a save file for future use.
+
+These variables are never saved if they are parts of enemies.  
+If it is a part of the player, then they are stored in the customVariables JSONArray in the save file.  
+If it is a part of an item, then they are stored in the JSONObject that the item is stored in.
+
+#### `public String getName()`
+
+returns the (name)[] - ADD A LINK.
+
+#### `public Object getValue()`
+
+returns the (value)[] - ADD A LINK.
+
+#### `public void setValue(Object o)`
+
+o can be null.
+
+sets the (value)[] - ADD A LINK to the value of o.
+
+#### `public Class getValueType()`
+
+returns (valueType)[] - ADD A LINK.
+
+#### `public boolean getInOutput()`
+
+returns (inOutput)[] - ADD A LINK.
+
+#### `public boolean getIsSaved()`
+
+returns (isSaved)[] - ADD A LINK.
+
+### Constructors
+
+#### CustomVariable(String name, Object value, Class valueType, boolean inOutput, boolean isSaved)`
+
+The constructor just sets the fields to their respective arguments (Their names correspond).
+
+## Class Achievement
+
+This class stores achievements that the player can earn.
+
+### Fields
+
+#### `private String name`
+
+Set to null.
+
+Stores the name of the achievement.
+
+#### `private ArrayList<Requirement> requirements`
+
+Set to an empty ArrayList<Requirement>.
+
+holds all the requirements for this achievement to be earned.
+
+#### `private ArrayList<Reward> rewards`
+
+Set to an empty ArrayList<Reward>.
+
+Holds all the reward methods for this achievement.
+
+#### `public String getName()`
+
+returns the (name)[] - ADD A LINK.
+
+#### `public ArrayList<Requirement> getRequirements()`
+
+returns the (requirements)[] - ADD A LINK.
+
+#### `public ArrayList<Reward> getRewards()`
+
+returns the (rewards)[] - ADD A LINK.
+
+#### `public String invokeRewards()`
+
+Returns all of the rewards that the player received from the achievement.
+
+Loops through all of its (rewards)[] - ADD A LINK and invokes them.
+
+### Constructors
+
+#### `Achievement(String name, ArrayList<Requirement> requirements, ArrayList<Reward> rewards)`
+
+Just sets the corresponding fields.
+
+## Class
