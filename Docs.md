@@ -1138,4 +1138,95 @@ Loops through all of its (rewards)[] - ADD A LINK and invokes them.
 
 Just sets the corresponding fields.
 
+## Class TFMethod
+
+TFMethods are methods that are contained in ChoiceMethod arguments and fields, and arguments of all types of methods (Including TFMethods).
+
+### Fields
+
+#### `private ArrayList<Object> arguments`
+
+Set to null.
+
+Stores the arguments of this method.
+
+#### `private ArrayList<Class> argumentTypes`
+
+Set to null.
+
+Stores the classes of the (arguments)[] - ADD A LINK corresponding to index.
+
+#### `private ArrayList<Object> originalArguments`
+
+Set to null.
+
+Stores the original arguments that are passed through the (constructor)[] - ADD A LINK.
+
+This is needed because arguments that are methods are changed to their return values when they are invoked, so there needs to be a way to return them to their original state.
+
+#### `private Method method`
+
+Set to null.
+
+Stores the method that is invoked.
+
+#### `private Object field`
+
+Set to null.
+
+Stores either a TFMethod or a Field (java.lang.reflect.Field). If the field given in the pack is a method, then it will be a TFMethod, if it is a field, then the field will be a Field.
+
+#### `private ArrayList<Requirement> requirements`
+
+Set to null
+
+Stores all of the requirements of this TFMethod. It is only used by premethods and postmethods.
+
+#### `public ArrayList<Object> getArguments()`
+
+returns the (arguments)[] - ADD A LINK.
+
+#### `public Method getMethod()`
+
+returns the (method)[] - ADD A LINK.
+
+#### `public ArrayList<Requirement> getRequirements()`
+
+returns the (requirements)[] - ADD A LINK.
+
+#### `public Object invokeMethod()`
+
+returns the output of the (method)[] - ADD A LINK.
+
+First, the game invokes all arguments that are methods and replaces the argument that the method occupied with its output. Next, the game determines if the (field)[] - ADD A LINK is a Field or a TFMethod. If it is a TFMethod, then it invokes the method and sets the fieldvalue to the output of the field method (the fieldvalue is a local variable, that is used in invoking the method). If it is a regular Field, then set fieldvalue to the value that the (field)[] - ADD A LINK stores.
+
+#### `public int putInputInArguments(ArrayList<String> inputArgs, int inputArgsIndex)`
+
+The method replaces any placeholders ("%ph%") with inputArgs and replaces any placeholders in any arguments that are TFMethods.
+
+If everything goes well, the method returns the inputArgsIndex.
+The method returns -1 if there were not enough inputArgs to fill the (arguments)[] - ADD A LINK array to the correct size (The size of the (argumentTypes)[] - ADD A LINK array).
+
+If an argument (not the inputArgs) is null, the game just places null into the new methodArgs array.  
+If an argument is just a regular argument, the game just places the argument into the new methodArgs array.  
+If an argument is a TFMethod, the the game invokes putInputInArguments() on it (Replaces placeholders with the inputArgs). If a -1 is returned from this, then return a -1, because that means there is a problem.
+If an argument is a placeholder ("%ph%"), then the game does inputArgs.get(inputArgsIndex), casts the output to the (argumentType), and increases inputArgsIndex by one.
+When done, (arguments)[] - ADD A LINK is set to methodArgs.
+
+If the field is a FieldMethod, then invoke putInputInArguments on it (Which just does the exact same thing as explained here). If that returns -1, then return -1, because that means there is a problem (Likely from not enough input arguments).
+
+#### `public void resetArguments()`
+
+resetArguments sets the (arguments)[] - ADD A LINK to the (originalArguments)[] - ADD A LINK.
+
+The method loops through each argument and invokes resetArguments() on each TFMethod.
+
+It invokes resetArguments() on the field if it is a FieldMethod.
+
+### Constructors
+
+#### `TFMethod(Method method, ArrayList<Object>, ArrayList<Class> argumentTypes, Object field, ArrayList<Requirement> requirements)`
+
+Sets each field that corresponds with each parameter.
+
 ## Class
