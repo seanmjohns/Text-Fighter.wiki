@@ -699,6 +699,8 @@ Set (turnsWithStrengthLeft)[] - ADD A LINK to (turnsStrengthPotionsGive)[] - ADD
 
 Does not actually change the (strength)[] - ADD A LINK value, but doubles the strength value given to the enemy's (damaged)[] - ADD A LINK method.
 
+#### `public void useInvincibiltyPotion()
+
 ## Class PackMethods
 
 The PackMethods class is intended to store methods that would most likely be used by mods. 
