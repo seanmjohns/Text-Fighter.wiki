@@ -1114,6 +1114,8 @@ Set to an empty ArrayList<Reward>.
 
 Holds all the reward methods for this achievement.
 
+### Methods
+
 #### `public String getName()`
 
 returns the (name)[] - ADD A LINK.
@@ -1181,6 +1183,8 @@ Stores either a TFMethod or a Field (java.lang.reflect.Field). If the field give
 Set to null
 
 Stores all of the requirements of this TFMethod. It is only used by premethods and postmethods.
+
+### Methods
 
 #### `public ArrayList<Object> getArguments()`
 
@@ -1279,6 +1283,8 @@ Set to null.
 
 A string that tells the user what they were rewarded.
 
+### Methods
+
 #### `public ArrayList<Object> getArguments()`
 
 returns (arguments)[] - ADD A LINK.
@@ -1310,4 +1316,91 @@ It invokes resetArguments() on the field if it is a FieldMethod.
 
 #### `Reward(Method method, ArrayList<Object> arguments, Object object, ArrayList<Requirement> requirements, int chance, String rewardItem)`
 
+Sets each field that corresponds with each parameter.
+
+## Class Requirement
+
+The requirement class is used to determine if requirements for things like achievements are met.
+
+### Fields
+
+#### `public static boolean defaultNeededBoolean`
+
+Set to true.
+
+## Class TFMethod
+
+TFMethods are methods that are contained in ChoiceMethod arguments and fields, and arguments of all types of methods (Including TFMethods).
+
+### Fields
+
+#### `private ArrayList<Object> arguments`
+
+Set to null.
+
+Stores the arguments of this method.
+
+#### `private ArrayList<Class> argumentTypes`
+
+Set to null.
+
+Stores the classes of the (arguments)[] - ADD A LINK corresponding to index.
+
+#### `private ArrayList<Object> originalArguments`
+
+Set to null.
+
+Stores the original arguments that are passed through the (constructor)[] - ADD A LINK.
+
+This is needed because arguments that are methods are changed to their return values when they are invoked, so there needs to be a way to return them to their original state.
+
+#### `private Method method`
+
+Set to null.
+
+Stores the method that is invoked.
+
+#### `private Object field`
+
+Set to null.
+
+Stores either a TFMethod or a Field (java.lang.reflect.Field). If the field given in the pack is a method, then it will be a TFMethod, if it is a field, then the field will be a Field.
+
+#### `private ArrayList<Requirement> requirements`
+
+Set to null
+
+Stores all of the requirements of this TFMethod. It is only used by premethods and postmethods.
+
+### Methods
+
+#### `public ArrayList<Object> getArguments()`
+
+returns the (arguments)[] - ADD A LINK.
+
+#### `public Method getMethod()`
+
+returns the (method)[] - ADD A LINK.
+
+#### `public boolean getNeededBoolean()`
+
+returns then (neededBoolean)[] - ADD A LINK.
+
+#### `public Object invokeMethod()`
+
+returns the output of the (method)[] - ADD A LINK.
+
+First, the game invokes all arguments that are methods and replaces the argument that the method occupied with its output. Next, the game determines if the (field)[] - ADD A LINK is a Field or a TFMethod. If it is a TFMethod, then it invokes the method and sets the fieldvalue to the output of the field method (the fieldvalue is a local variable, that is used in invoking the method). If it is a regular Field, then set fieldvalue to the value that the (field)[] - ADD A LINK stores.
+
+#### `public void resetArguments()`
+
+resetArguments sets the (arguments)[] - ADD A LINK to the (originalArguments)[] - ADD A LINK.
+
+The method loops through each argument and invokes resetArguments() on each TFMethod.
+
+It invokes resetArguments() on the field if it is a FieldMethod.
+
+### Constructors
+
+#### `Requirement(Method method, ArrayList<Object> arguments, Object field, boolean neededBoolean)`
 Sets each field that corresponds with each parameter.
