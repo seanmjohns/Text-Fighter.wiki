@@ -343,13 +343,367 @@ Does literally nothing.
 
 All of the default variables can be changed by [mod packages](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs)
 
-#### `static void defaultLevel`
+#### `static int defaultLevel`
 
 Set to 1 by defalult
 
 Stores the default level.  
 
+#### `static int defaultExperience`
+
+Set to 0 by default.
+
+Stores the default experience.
+
+#### `static int defaultScore`
+
+Set to 0 by default.
+
+Stores the default score.
+
+#### `static int defaulthp`
+
+Set to 50 by default.
+
+Stores the default health.
+
+#### `static int defaultmaxhp`
+
+Set to 50 by default.
+
+Stores the default max health.
+
+#### `static int defaultCoins`
+
+Set to 50 by default.
+
+Stores the default coins.
+
+#### `static int defaultMagic`
+
+Set to 0 by default.
+
+Stores the default magic.
+
+#### `static int defaultMetalScraps`
+
+Set to 0 by default.
+
+Stores the default metal scraps.
+
+#### `static int defaultStrength`
+
+Set to 5 by default (Which is the strength of the player's fists).
+
+Stores the default strength.
+
+#### `static String defaultCurrentWeaponString`
+
+Set to "fists" by default.
+
+It holds the name of the (currentWeapon)[] - ADD LINK
+
+#### `static int defaultHealthPotions`
+
+Set to 0 by default.
+
+Stores the amount of default health potions.
+
+#### `static int defaultStrengthPotions`
+
+Set to 0 by default.
+
+Stores the amount of default strength potions.
+
+#### `static int defaultInvincibilityPotions`
+
+Set to 0 by default.
+
+Stores the default invincibility potions.
+
+#### `static int defaultTurnsWithStrengthLeft`
+
+Set to 0 by default.
+
+Stores the default fight turns with the strength potion left when the player instance is created.
+
+#### `static int defaultTurnsWithInvinciblityLeft`
+
+Set to 0 by default.
+
+Stores the default fight turns with the invincibility potion effect left when the player instance is created.
+
+#### `static int defaultHpHealthPotionsGive`
+
+Set to 30 by default.
+
+Stores the amount of hit points health potions restore
+
+#### `static int defaultTurnsStrengthPotionsGive`
+
+Set to 2 by default.
+
+Stores the amount of turns with the strength effect that strength potions give.
+
+#### `static int defaultTurnsInvincibilityPotionsGive`
+
+Set to 2 by default.
+
+Stores the amount of turns with the invincibility effect that invincibility potions give.
+
+#### `private boolean alive`
+
+Set to true by default.
+
+Stores if the player is alive.
+
+#### `private boolean inFight`
+
+Set to false by default.
+
+Stores if the player is currently fighting an enemy.
+
+#### `private double totalProtection`
+
+Set to 0 by default.
+
+Stores how much the player is protected by armor.
+
+if the value is 57, then the protection is 57%.
+
+#### `private Weapon currentWeapon`
+
+Set to null.
+
+Stores the current weapon the player has equipped.
+
+#### `private int level`
+
+Set to (defaultLevel)[] - ADD A LINK
+
+Stores the player's current level.
+
+#### `private int experience`
+
+Set to (defaultExperience)[] - ADD A LINK
+
+Stores the player's current experience.
+
+#### `private int score`
+
+Set to (defaultScore)[] - ADD A LINK
+
+Stores the player's current score.
+
+#### `private int hp`
+
+Set to (defaulthp)[] - ADD A LINK
+
+Stores the player's current health.
+
+#### `private int maxhp`
+
+Set to (defaultMaxhp)[] - ADD A LINK
+
+Stores the player's maximum health.
+
+#### `private int strength`
+
+Set to (defaultStrength)[] - ADD A LINK
+
+Stores the player's current strength.
+
+NOTE: the strength potion effect does not effect this variable, but doubles the value sent to the enemy's (damaged)[] - ADD A LINK method.
+
+The strength will usually be just the (currentWeapon's)[] - ADD A LINK damage.
+
+#### `private int healthPotions`
+
+Set to (defaultHealthPotions)[] - ADD A LINK
+
+Stores the amount of health potions the player has.
+
+#### `private int strengthPotions`
+
+Set to (defaultStrengthPotions)[] - ADD A LINK
+
+Stores the amount of strength potions the player has.
+
+#### `private int invincibilityPotions`
+
+Set to (defaultInvincibilityPotions)[] - ADD A LINK
+
+Stores the amount of invincibility potions the player has.
+
+#### `private int turnsWithStrengthLeft`
+
+Set to (defaultTurnsWithStrengthLeft)[] - ADD A LINK
+
+Stores how many turns the player has with the strength effect left.
+
+#### `private int turnsWithInvincibilityLeft`
+
+Set to (defaultTurnsWithInvincibilityLeft`)[] - ADD A LINK
+
+Stores how many turns the player has with the invincibility effect left.
+
+#### `private int coins`
+
+Set to (defaultCoins)[] - ADD A LINK
+
+Stores how many coins the player has.
+
+#### `private int magic`
+
+Set to (defaultMagic)[] - ADD A LINK
+
+Stores how much magic (A currency) the player has.
+
+#### `private int metalScraps`
+
+Set to (defaultMetalScraps)[] - ADD A LINK
+
+Stores how many metal scraps (A currency) the player has.
+
+#### `private Location location`
+
+Set to null.
+
+Stores the location the player is currently at.
+
+#### `private boolean gameBeaten`
+
+Set to false.
+
+Stores whether or not the player has beaten the game (Beaten the final boss).
+
+#### `private boolean canBeHurtThisTurn`
+
+Set to true.
+
+Stores whether or not the player can be hurt this turn (Not related to invincibility).
+
+#### `private ArrayList<Item> inventory`
+
+Set to an empty ArrayList<Item>
+
+Stores all items the player has.
+
+#### `private ArrayList<Achievement> achievements`
+
+Set to an empty ArrayList<Achievement>
+
+Stores all the achievements the player has earned.
+
+#### `private ArrayList<CustomVariable> customVariables`
+
+Set to an empty ArrayList<CustomVariable>
+
+Stores all the customVariables that the play has.
+
+### Methods
+
+#### `public ArrayList<CustomVariables> getCustomVariables()` 
+
+Returns the (customVariables)[] - ADD A LINK array.
+
+#### `public Object getCustomVariableFromName(String name)`
+
+Returns the value of a custom variable that is found with the name given.
+
+#### `public void setCustomVariableByName(String name, Object value)`
+
+Sets the value of the custom variable with the given name to the value given.
+
+#### `public void attack(String customString)`
+
+customString is a custom output message that is printed alongside the regular output.
+
+The attack method is really messed up right now, so I'll fix this later.
+
+#### `public boolean getAlive()`
+
+returns the value of (alive)[] - ADD A LINK
+
+#### `public void setAlive(Boolean b)`
+
+Sets the value of alive to the given value.
+
+If the value of (alive)[] - ADD A LINK is now false, then invoke the (died)[] - ADD A LINK method.
+
+#### `public void died()`
+
+Tells the player that they died, and removes the current save (Unless the game has already been beaten).
+
+#### `public boolean getInFight()`
+
+returns the value of (inFight)[] - ADD A LINK
+
+#### `public void setInFight(boolean b)`
+
+Sets the value of (inFight)[] - ADD A LINK to the value given.
+
+#### `public void getTotalProtection()`
+
+returns the value of (totalProtection)[] - ADD A LINK.
+
+#### `public void calculateTotalProtection()`
+
+Adds the protections of all armors in the player's inventory (Yes, it will add duplicate chestplate protections).
+
+It sets the (totalProtection)[] - ADD A LINK field to this value.
+
+#### `public Weapon getCurrentWeapon()`
+
+Returns the value of (currentWeapon)[] - ADD A LINK.
+
+#### `public String getCurrentWeaponName()`
+
+Returns the (currentWeapon's)[] - ADD A LINK name.
+
+#### `public void setCurrentWeapon(String name)`
+
+Gets a weapon from the player's inventory and sets the (currentWeapon)[] - ADD A LINK field to it.
+
+If the player does not have that weapon, tell the player that they do not have that weapon (not return, but call (TextFighter.addToOutput())[] - ADD A LINK).
+
+#### `public void calculateStrength()`
+
+Sets the (strength)[] - ADD A LINK to the (currentWeapon's)[] - ADD A LINK damage.
+
+#### `public int getStrength()`
+
+returns the value of the (strength)[] - ADD A LINK field.
+
+#### `public void increaseHealthPotions(int a), increaseStrengthPotions(int a), increaseInvincibilityPotions(int a)`
+
+Increases the respective potion type by the amount given. If the amount of potions the player has is less than 0, then it is set to 0.
+
+#### `public void decreaseHealthPotions(int a), decreaseStrengthPotions(int a), decreaseInvincibilityPotions(int a)`
+
+Decreases the respective potion type by the amount given. If the amount of potions the player has is less than 0, then it is set to 0.
+
+#### `public int getHealthPotions(), getStrengthPotions, getInvincibilityPotions`
+
+Returns the amount of the respective potion type.
+
+#### `public void useHealthPotion()`
+
+Increase the player's (health)[] - ADD A LINK by (hpHealthPotionsGive)[] - ADD A LINK.
+
+If the player's health is greater than (maxhp)[] - ADD A LINK, then set it to maxhp.
+
+#### `public void useStrengthPotion()`
+
+Set (turnsWithStrengthLeft)[] - ADD A LINK to (turnsStrengthPotionsGive)[] - ADD A LINK.
+
+Does not actually change the (strength)[] - ADD A LINK value, but doubles the strength value given to the enemy's (damaged)[] - ADD A LINK method.
+
 ## Class PackMethods
+
+The PackMethods class is intended to store methods that would most likely be used by mods. 
+
+There are no fields in this class.
 
 ### Methods
 
