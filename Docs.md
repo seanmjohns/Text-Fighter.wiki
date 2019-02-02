@@ -1204,6 +1204,8 @@ First, the game invokes all arguments that are methods and replaces the argument
 
 The method replaces any placeholders ("%ph%") with inputArgs and replaces any placeholders in any arguments that are TFMethods.
 
+This is only called if it is a child of a ChoiceMethod or a distant child of one.
+
 If everything goes well, the method returns the inputArgsIndex.
 The method returns -1 if there were not enough inputArgs to fill the (arguments)[] - ADD A LINK array to the correct size (The size of the (argumentTypes)[] - ADD A LINK array).
 
@@ -1229,4 +1231,83 @@ It invokes resetArguments() on the field if it is a FieldMethod.
 
 Sets each field that corresponds with each parameter.
 
-## Class
+## Class Reward
+
+This class is used for rewards of enemy deaths and achievement gets.
+
+### Fields
+
+#### `public static int defaultChance`
+
+Set to 100. (100% chance)
+
+Stores the chance of the reward being received (Of the method being invoked).
+
+#### `private Method method`
+
+Set to null.
+
+Stores the method that is invoked.
+
+#### `private ArrayList<Requirement> requirements`
+
+Set to an empty ArrayList<Requirement>.
+
+Stores the requirements.
+
+#### `private ArrayList<Object> arguments`
+
+Set to null.
+
+Stores the arguments.
+
+#### `private ArrayList<Object> originalArguments`
+
+Set to null.
+
+Stores the original arguments that do not change.
+
+#### `private int chance`
+
+Set to (defaultChance)[] - ADD A LINK.
+
+Stores the chance of getting the reward (Of the (method)[] - ADD A LINK being invoked).
+
+#### `private String rewardItem`
+
+Set to null.
+
+A string that tells the user what they were rewarded.
+
+#### `public ArrayList<Object> getArguments()`
+
+returns (arguments)[] - ADD A LINK.
+
+#### `public Method getMethod()`
+
+returns (method)[] - ADD A LINK.
+
+#### `public ArrayList<Requirement> getRequirements()`
+
+returns (requirements)[] - ADD A LINK.
+
+#### `public String invokeMethod()`
+
+returns the output of the (method)[] - ADD A LINK.
+
+First, the game invokes all arguments that are methods and replaces the argument that the method occupied with its output. Next, the game determines if the (field)[] - ADD A LINK is a Field or a TFMethod. If it is a TFMethod, then it invokes the method and sets the fieldvalue to the output of the field method (the fieldvalue is a local variable, that is used in invoking the method). If it is a regular Field, then set fieldvalue to the value that the (field)[] - ADD A LINK stores.
+
+
+#### `public void resetArguments()`
+
+resetArguments sets the (arguments)[] - ADD A LINK to the (originalArguments)[] - ADD A LINK.
+
+The method loops through each argument and invokes resetArguments() on each TFMethod.
+
+It invokes resetArguments() on the field if it is a FieldMethod.
+
+### Constructors
+
+#### `Reward(Method method, ArrayList<Object> arguments, Object object, ArrayList<Requirement> requirements, int chance, String rewardItem)`
+
+Sets each field that corresponds with each parameter.
