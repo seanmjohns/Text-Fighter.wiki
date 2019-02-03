@@ -1328,11 +1328,7 @@ The requirement class is used to determine if requirements for things like achie
 
 Set to true.
 
-## Class TFMethod
-
 TFMethods are methods that are contained in ChoiceMethod arguments and fields, and arguments of all types of methods (Including TFMethods).
-
-### Fields
 
 #### `private ArrayList<Object> arguments`
 
@@ -1365,12 +1361,6 @@ Stores the method that is invoked.
 Set to null.
 
 Stores either a TFMethod or a Field (java.lang.reflect.Field). If the field given in the pack is a method, then it will be a TFMethod, if it is a field, then the field will be a Field.
-
-#### `private ArrayList<Requirement> requirements`
-
-Set to null
-
-Stores all of the requirements of this TFMethod. It is only used by premethods and postmethods.
 
 ### Methods
 
