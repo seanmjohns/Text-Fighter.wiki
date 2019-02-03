@@ -1,5 +1,7 @@
 # Explains the classes, methods, and fields in the game's code
 
+For higher quality docs, see the docs directory in the source code.
+
 ## Table of Contents - ADD LINKS LATER
  - [TextFighter](https://github.com/pigcoder3/Text-Fighter/wiki/Docs#class-textfighter)
 
