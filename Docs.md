@@ -1494,3 +1494,20 @@ It invokes resetArguments() on the field if it is a FieldMethod.
 
 Sets each field that corresponds with each parameter.
 
+## Class Location
+
+Locations that the player can go to.
+
+### Fields
+
+#### `private String name`
+
+Stores the name of the location.
+
+##### `private ArrayList<UserInterface> interfaces`
+
+Set to an empty ArrayList<UserInterface>.
+
+Stores all of the (interfaces)[] - ADD A LINK for the location in order of how they are printed.
+
+#### `private ArrayList<Choice> choices
