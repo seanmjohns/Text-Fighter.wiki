@@ -1602,7 +1602,9 @@ Loops through all of the (choices)[] - ADD A LINK and invokes their requirement 
 
 #### `Location(String name, ArrayList<UserInterface> interfaces, ArrayList<Choice> choices, ArrayList<TFMethod> premethods, ArrayList<TFMethod> postmethods)`
 
-Sets all of the fields with corresponding
+Sets all of the fields with corresponding names.
+
+Filters out any invalid choices.
 
 ## Class Choice
 
@@ -1628,11 +1630,11 @@ Set to null.
 
 Stores the usage of the choice.
 
-#### `private String output`
+#### `private boolean valid`
 
-Set to null.
+Set to true.
 
-Stores the output of the choice (The name, description, and usage).
+Stores whether or not this choice has methods.
 
 #### `private ArrayList<ChoiceMethod> methods`
 
@@ -1660,11 +1662,14 @@ Returns the (usage)[] - ADD A LINK.
 
 #### `public String getOutput()`
 
-Returns the (output)[] - ADD A LINK.
+Returns the following:
+name + "\n" +
+"  description - " + description + "\n" +
+"  usage - " + usage + "\n"
 
-#### `public void setOutput(String o)`
+#### `public String getValid()`
 
-Sets (output)[] - ADD A LINK to the value of o.
+Returns (valid)[] - ADD A LINK.
 
 #### `public ArrayList<ChoiceMethod> getMethods()`
 
@@ -1684,12 +1689,7 @@ loops through each (ChoiceMethod)[] - ADD A LINK and calls putInputInArguments()
 
 Sets each value corresponding to the parameters.
 
-Sets the output to:
-```
-   name + "\n" +
-   "\tdesc  - " + description + "\n" +
-   "\tusage - " + usage;
-```
+If this choice has no methods, then set (valid)[] - ADD A LINK to false.
 
 ## Class ChoiceMethod
 
@@ -1814,7 +1814,7 @@ Stores the default description.
 
 #### `private final String ITEMTYPE`
 
-Set to "tool".
+Set to "armor".
 
 Stores the item type, cannot be changed.
 
@@ -1904,4 +1904,1232 @@ name + " -\n" +
 
 Sets each field the corresponds with each parameter.
 
-## Class
+## Class SpecialItem extends Item
+
+The class for special items.
+
+### Fields
+
+Default variables can be changed in (packs)[] - ADD A LINK.
+
+#### `public static String defaultName`
+
+Set to "specialItemName" by default.
+
+Stores the default specialitem name.
+
+#### `public static String defaultDescription`
+
+Set to "An armor piece".
+
+Stores the default description.
+
+#### `private final String ITEMTYPE`
+
+Set to "specialitem".
+
+Stores the item type, cannot be changed.
+
+#### `private String name`
+
+Set to (defaultName)[] - ADD A LINK.
+
+Stores the name of the specialitem.
+
+#### `private String description`
+
+Set to (defaultDescription)[] - ADD A LINK.
+
+Stores the description of the specialitem.
+
+#### `private ArrayList<CustomVariable> customVariables`
+
+Set to an empty ArrayList<CustomVariable>.
+
+Stores the (customVariables)[] - ADD A LINK of this specialitem.
+
+### Methods
+
+#### `public Object getCustomVariableByName(String name)`
+
+Makes sure the name given is not null. If it is, then returns null.
+
+Loops through (customVariables)[] - ADD A LINK and returns the value of the variable it finds.
+
+#### `public void setCustomVariableByName(String name, Object value)`
+
+Makes sure the name given is not null. If it is, then it stops there.
+
+Loops through (customVariables)[] - ADD A LINK and sets the value of the variable it finds to the value given.
+
+#### `public String getItemType()`
+
+Returns (ITEMTYPE)[] - ADD A LINK.
+
+#### `public String getName()`
+
+Returns (name)[] - ADD A LINK.
+
+#### `public String getDescription()`
+
+Returns (description)[] - ADD A LINK.
+
+#### `public void setDescription(String s)`
+
+Sets the (description)[] - ADD A LINK to the string given.
+
+#### `public String getSimpleOutput()`
+
+returns the simple output:
+```
+name + " -\n" +
+"  type:  " + ITEMTYPE + "\n" +
+```
+
+#### `public String getOutput()`
+
+Returns the output:
+name + " -\n" +
+    "  desc:  " + description + "\n" +
+    "  type:  " + ITEMTYPE + "\n" +
+    and any customVariables that have (inOutput)[] - ADD A LINK set to true).
+
+### Constructors
+
+#### `SpecialItem(String name, String description, ArrayList<CustomVariable> customVariables`
+
+Sets each field the corresponds with each parameter.
+
+## Class Tool extends Item
+
+The class for tool items.
+
+### Fields
+
+Default variables can be changed in (packs)[] - ADD A LINK.
+
+#### `public static String defaultName`
+
+Set to "specialItemName" by default.
+
+Stores the default specialitem name.
+
+#### `public static String defaultDescription`
+
+Set to "An armor piece".
+
+Stores the default description.
+
+#### `private final String ITEMTYPE`
+
+Set to "specialitem".
+
+Stores the item type, cannot be changed.
+
+#### `private String name`
+
+Set to (defaultName)[] - ADD A LINK.
+
+Stores the name of the specialitem.
+
+#### `private String description`
+
+Set to (defaultDescription)[] - ADD A LINK.
+
+Stores the description of the specialitem.
+
+#### `private ArrayList<CustomVariable> customVariables`
+
+Set to an empty ArrayList<CustomVariable>.
+
+Stores the (customVariables)[] - ADD A LINK of this specialitem.
+
+### Methods
+
+#### `public Object getCustomVariableByName(String name)`
+
+Makes sure the name given is not null. If it is, then returns null.
+
+Loops through (customVariables)[] - ADD A LINK and returns the value of the variable it finds.
+
+#### `public void setCustomVariableByName(String name, Object value)`
+
+Makes sure the name given is not null. If it is, then it stops there.
+
+Loops through (customVariables)[] - ADD A LINK and sets the value of the variable it finds to the value given.
+
+#### `public String getItemType()`
+
+Returns (ITEMTYPE)[] - ADD A LINK.
+
+#### `public String getName()`
+
+Returns (name)[] - ADD A LINK.
+
+#### `public String getDescription()`
+
+Returns (description)[] - ADD A LINK.
+
+#### `public void setDescription(String s)`
+
+Sets the (description)[] - ADD A LINK to the string given.
+
+#### `public int getDurability()`
+
+returns (durability)[] - ADD A LINK.
+
+#### `public int setDurability(int a)`
+
+Sets the (durability)[] - ADD A LINK to the value given.
+
+#### `public int increaseDurability(int a)`
+
+Increases the (durability)[] - ADD A LINK by the amount given. If the durability is now less than 1, then call (broken())[] - ADD A LINK.
+
+#### `public int decreaseDurability(int a)`
+
+Decreases the (durability)[] - ADD A LINK by the amount given. If the durability is now less than 1, then call (broken())[] - ADD A LINK.
+
+#### `public String getSimpleOutput()`
+
+returns the simple output:
+```
+name + " -\n" +
+"  type:  " + ITEMTYPE + "\n" +
+"  description:  " + description + "\n";
+```
+
+#### `public String getOutput()`
+
+Returns the output:
+```
+name + " -\n" +
+    "  desc:  " + description + "\n" +
+    "  type:  " + ITEMTYPE + "\n" +
+    "  durability:  " + durability + "\n";
+    and any customVariables that have (inOutput)[] - ADD A LINK set to true).
+```
+
+#### `public void broken()`
+
+Removes the tool from the player's inventory and tells the player that the tool has broken.
+
+### Constructors
+
+#### `Tool(String name, String description, ArrayList<CustomVariable> customVariables, int durability)`
+
+Sets each field the corresponds with each parameter.
+
+If the durability is less than 1 here, then the tool breaks.
+
+## Class Weapon extends Item
+
+The class for weapon items.
+
+### Fields
+
+Default variables can be changed in (packs)[] - ADD A LINK.
+
+#### `public static String defaultName`
+
+Set to "weaponName" by default.
+
+Stores the default weapon name.
+
+#### `public static int defaultDamage`
+
+Set to 5 by default.
+
+Stores the default damage (The damage of your fists).
+
+#### `public static int defaultCritChance`
+
+Set to 0 by default.
+
+Stores the default chance for a critical hit.
+
+#### `public static int defaultmissChance`
+
+Set to 10 by default.
+
+Stores the default chance for a miss.
+
+#### `public static String defaultDescription`
+
+Set to "A weapon".
+
+Stores the default description.
+
+#### `private final String ITEMTYPE`
+
+Set to "weapon".
+
+Stores the item type, cannot be changed.
+
+#### `private String name`
+
+Set to (defaultName)[] - ADD A LINK.
+
+Stores the name of the specialitem.
+
+#### `private int damage`
+
+Set to (defaultDamage)[] - ADD A LINK.
+
+Stores the damage of the weapon.
+
+#### `private int critchance`
+
+Set to (defaultCritChance)[] - ADD A LINK.
+
+Stores the chance for a critical hit.
+
+#### `private int misschance`
+
+Set to (defaultmisschance)[] - ADD A LINK.
+
+Stores the chance for a miss.
+
+#### `private String description`
+
+Set to (defaultDescription)[] - ADD A LINK.
+
+Stores the description of the specialitem.
+
+#### `private ArrayList<CustomVariable> customVariables`
+
+Set to an empty ArrayList<CustomVariable>.
+
+Stores the (customVariables)[] - ADD A LINK of this specialitem.
+
+### Methods
+
+#### `public Object getCustomVariableByName(String name)`
+
+Makes sure the name given is not null. If it is, then returns null.
+
+Loops through (customVariables)[] - ADD A LINK and returns the value of the variable it finds.
+
+#### `public void setCustomVariableByName(String name, Object value)`
+
+Makes sure the name given is not null. If it is, then it stops there.
+
+Loops through (customVariables)[] - ADD A LINK and sets the value of the variable it finds to the value given.
+
+#### `public String getItemType()`
+
+Returns (ITEMTYPE)[] - ADD A LINK.
+
+#### `public String getName()`
+
+Returns (name)[] - ADD A LINK.
+
+#### `public int getDamage()`
+
+Returns (damage)[] - ADD A LINK.
+
+#### `public void setDamage(int a)`
+
+sets the (damage)[] - ADD A LINK to the value of a.
+
+#### `public int getCritChance()`
+
+returns (critChance)[] - ADD A LINK.
+
+#### `public void setCritChance(int a)`
+
+Sets the (critchance)[] - ADD A LINK to the value of a.
+
+#### `public void getMissChance()`
+
+Returns (misschance)[] - ADD A LINK.
+
+#### `public int setMissChance(int a)`
+
+Sets (misschance)[] - ADD A LINK to the value of a.
+
+#### `public String getDescription()`
+
+Returns (description)[] - ADD A LINK.
+
+#### `public void setDescription(String s)`
+
+Sets the (description)[] - ADD A LINK to the string given.
+
+#### `public int getDurability()`
+
+returns (durability)[] - ADD A LINK.
+
+#### `public int setDurability(int a)`
+
+Sets the (durability)[] - ADD A LINK to the value given.
+
+#### `public int increaseDurability(int a)`
+
+Increases the (durability)[] - ADD A LINK by the amount given. If the durability is now less than 1, then call (broken())[] - ADD A LINK.
+
+#### `public int decreaseDurability(int a)`
+
+Decreases the (durability)[] - ADD A LINK by the amount given. If the durability is now less than 1, then call (broken())[] - ADD A LINK.
+
+#### `public String getSimpleOutput()`
+
+returns the simple output:
+```
+name + " -\n" +
+"  type:  " + ITEMTYPE + "\n" +
+"  description:  " + description + "\n";
+```
+
+#### `public String getOutput()`
+
+Returns the output:
+```
+name + " -\n" +
+    "  desc:  " + description + "\n" +
+    "  type:  " + ITEMTYPE + "\n" +
+    "  damage:  " + damage + "\n" +
+    "  crit chance:  " + critchance + "%\n" +
+    "  miss chance:  " + misschance + "%\n" +
+    "  durability:  " + durability + "\n";
+    and any customVariables that have (inOutput)[] - ADD A LINK set to true).
+```
+
+#### `public void broken()`
+
+Removes the weapon from the player's inventory and tells the player that the weapon has broken.
+
+### Constructors
+
+#### `Weapon(String name, String description, int critchance, int misschance, ArrayList<CustomVariable> customVariables, int durability)`
+
+Sets each field that corresponds with each parameter.
+
+If the durability is less than 1 here, then the weapon breaks.
+
+## Class Item implements Cloneable
+
+The class for special items.
+
+### Fields
+
+Default variables can be changed in (packs)[] - ADD A LINK.
+
+#### `public static String defaultName`
+
+Set to "itemName" by default.
+
+Stores the default item name.
+
+#### `public static String defaultDescription`
+
+Set to "An item".
+
+Stores the default description.
+
+#### `private final String ITEMTYPE`
+
+Set to "item".
+
+Stores the item type, cannot be changed.
+
+#### `private String name`
+
+Set to (defaultName)[] - ADD A LINK.
+
+Stores the name of the item.
+
+#### `private String description`
+
+Set to (defaultDescription)[] - ADD A LINK.
+
+Stores the description of the item.
+
+#### `private ArrayList<CustomVariable> customVariables`
+
+Set to an empty ArrayList<CustomVariable>.
+
+Stores the (customVariables)[] - ADD A LINK of this item.
+
+### Methods
+
+#### `public Object getCustomVariableByName(String name)`
+
+Makes sure the name given is not null. If it is, then returns null.
+
+Loops through (customVariables)[] - ADD A LINK and returns the value of the variable it finds.
+
+#### `public void setCustomVariableByName(String name, Object value)`
+
+Makes sure the name given is not null. If it is, then it stops there.
+
+Loops through (customVariables)[] - ADD A LINK and sets the value of the variable it finds to the value given.
+
+#### `public String getItemType()`
+
+Returns (ITEMTYPE)[] - ADD A LINK.
+
+#### `public String getName()`
+
+Returns (name)[] - ADD A LINK.
+
+#### `public String getDescription()`
+
+Returns (description)[] - ADD A LINK.
+
+#### `public void setDescription(String s)`
+
+Sets the (description)[] - ADD A LINK to the string given.
+
+#### `public Object clone()`
+
+Returns a clone of the item.
+
+### Constructors
+
+#### `Item(String name, String description)`
+
+Sets each field the corresponds with each parameter.
+
+## Class Enemy implements Cloneable
+
+The class of the enemies.
+
+### Fields
+
+All default fields can be changed with (packs)[] - ADD A LINK.
+
+#### `public static String defaultName`
+
+Set to "enemy" by default.
+
+Stores the default enemy name.
+
+#### `public static in defaultHp`
+
+Set to 50 by default.
+
+Stores the default health.
+
+#### `public static defaultMaxhp`
+
+Set to 50 by default,
+
+Stores the default maximum health.
+
+#### `public static int defaultStrength`
+
+Set to 5 by default,
+
+Stores the default strength.
+
+#### `public static int defaultLevelRequirement`
+
+Set to 1 by default,
+
+Stores the default level requirement.
+
+#### `public static int defaultTurnsWithInvincibilityLeft`
+
+Set to 0 by default.
+
+Stores the default turns with invincibility left.
+
+#### `private String name`
+
+Set to (defaultName)[] - ADD A LINK.
+
+Stores the name of the enemy.
+
+#### `private int maxhp`
+
+set to (defaultMaxhp)[] - ADD A LINK.
+
+Stores the maximum health of the enemy.
+
+#### `private int hp`
+
+Set to (defaultHp)[] - ADD A LINK.
+
+Stores the health of the enemy.
+
+#### `private int strength`
+
+Set to (defaultStrength)[] - ADD A LINK.
+
+Stores the strength of the enemy.
+
+#### `private int difficulty`
+
+Set to 0.
+
+Stores the difficult of the enemy. The formula for difficulty is Math.floor(hp * str * levelRequirement /100).
+
+#### `private int turnsWithInvincibilityLeft`
+
+Set to (defaultTurnsWithInvincibilityLeft)[] - ADD A LINK.
+
+Stores the turns that the enemy has left with invincibility.
+
+#### `private int levelRequirement`
+
+Set to (defaultLevelRequirement)[] - ADD A LINK.
+
+Stores the level the player must be to fight this enemy.
+
+#### `private ArrayList<Requirement> requirements`
+
+Set to an empty ArrayList<Requirement>.
+
+Stores the requirements for this player to be fought.
+
+#### `private ArrayList<EnemyAction> allActions`
+
+Set to an empty ArrayList<EnemyAction>.
+
+Stores all actions of the enemy.
+
+#### `private ArrayList<EnemyAction> possibleActions`
+
+Set to an empty ArrayList<EnemyAction>.
+
+Stores all actions of the enemy that meet their own requirements to be used.
+
+#### `private ArrayList<TFMethod> allPostmethods`
+
+Set to an empty ArrayList<TFMethod>
+
+Stores all postmethods (Methods invoked when the player first starts a fight).
+
+#### `private ArrayList<TFMethod> possiblePostmethods`
+
+Set to an empty ArrayList<TFMethod>
+
+Stores all postmethods that meet their own requirements to be invoked.
+
+#### `private ArrayList<TFMethod> allPremethods`
+
+Set to an empty ArrayList<TFMethod>.
+
+Stores all premethods (methods invoked when the enemy dies).
+
+#### `private ArrayList<TFMethod> possiblePremethods`
+
+Set to an empty ArrayList<TFMethod>
+
+Stores all premethods that meet their own requirements to be invoked.
+
+#### `private ArrayList<Reward> allRewardMethods`
+
+Set to an empty ArrayList<Reward>.
+
+Stores all (rewards)[] - ADD A LINK of the player.
+
+#### `private ArrayList<Reward> possibleRewardMethods`
+
+Set to an empty ArrayList<Reward>.
+
+Stores all rewards that meet their own requirements to be invoked.
+
+#### `private boolean finalBoss`
+
+Set to false.
+
+Stores whether or not the enemy is a final boss.
+
+#### `private boolean canBeHurtThisTurn`
+
+Set to true.
+
+Stores whether or not the enemy can be hurt this turn (not related to invincibility).
+
+#### `private ArrayList<CustomVariable> customVariables`
+
+Set to an empty ArrayList<CustomVariable>.
+
+Stores the (customVariables) of this enemy.
+
+### Methods
+
+#### `public Object getCustomVariableFromName(String name)`
+
+Makes sure the name is not null. If it is, then return null.
+
+Loops through the (customVariable)[] - ADD A LINK array and returns the value of the variable it finds with the given name.
+
+#### `public void setCustomVariableByName(String name, Object value)`
+
+Makes sure the name is not null. If it is, then return null.
+
+Loops through the (customVariable)[] - ADD A LINK array and sets the value of the variable it finds with the given name to the value given.
+
+#### `public String getName()`
+
+Returns (name)[] - ADD A LINK.
+
+#### `public void setName(String n)`
+
+Makes sure the name given is not null. If it is, then do nothing.
+
+Sets the (name)[] - ADD A LINK to the value given.
+
+#### `public int getMaxHp()`
+
+returns (maxhp)[] - ADD A LINK.
+
+#### `public void setMaxHp(int a)`
+
+Sets (maxhp)[] - ADD A LINK to the value given. If the new value is less than 1, then the maxhp equals one.
+
+#### `public void getHp()`
+
+Returns (hp)[] - ADD A LINK.
+
+#### `public void damaged(int a, String customString)`
+
+If the enemy's (turnsWithInvincibilityLeft) > 1 or the enemy (canBeHurtThisTurn)[] - ADD A LINK is false, then tell the player that the enemy cannot be hurt and do nothing.
+
+If not, then decrease the enemy's health by the value given. If the new health is less than 0, then the health is set to 0. If the health is greater than maxhp, then set it to maxhp. The game then prints out the customString and how much the enemy has been hurt for.
+
+#### `public void heal(int a)`
+
+Increase the enemy's health by the value given.
+
+If the enemy's health goes above (maxhp), then the health is set to maxhp.
+If the enemy's health goes below 0, then the health is set to 0.
+
+#### `public int getStrength()`
+
+Returns (strength)[] - ADD A LINK.
+
+#### `public void setStrength(int a)`
+
+Sets the (strength)[] - ADD A LINK to the value given.
+
+If the strength is less than 0, then it is set to 0.
+
+#### `public int getDifficulty()`
+
+Returns (difficulty)[] - ADD A LINK.
+
+#### `public int getTurnsWithInvincibilityLeft()`
+
+Returns (turnsWithInvincibilityLeft)[] - ADD A LINK.
+
+#### `public void increaseTurnsWithInvincibilityLeft(int a)`
+
+Increases (turnsWithInvincibilityLeft)[] - ADD A LINK by the number given. If the value is now less than 0, then it is set to 0.
+
+#### `public void decreaseTurnsWithInvincibilityLeft(int a)`
+
+Decreases (turnsWithInvincibilityLeft)[] - ADD A LINK by the number given. If the value is not less than 0, then it is set to 0.
+
+#### `public String getOutput()`
+
+Returns the following:
+    name + "-\n" +
+    "  difficulty:  " + difficulty + "\n" +
+    "  level requirement:  " + levelRequirement + "\n"
+    If this is a final boss, then add: "  FINAL BOSS";
+
+#### `public int getLevelRequirement()`
+
+Returns (levelRequirement)[] - ADD A LINK.
+
+#### `public ArrayList<Requirement> getRequirements()`
+
+Returns (requirements)[] - ADD A LINK.
+
+#### `public ArratList<EnemyAction< getPossibleActions()
+
+Calls (filterPossibleActions())[] - ADD A LINK, and returns the new (possibleActions) array.
+
+#### `public void filterPossibleActions()`
+
+Clears the (possibleActions)[] - ADD A LINK array.
+
+Loops through the (allActions)[] - ADD A LINK array and find if each meets its own requirements. Each one that does is added to the possibleActions array.
+
+#### `public boolean getIsFinalBoss()`
+
+Returns (isFinalBoss)[] - ADD A LINK.
+
+#### `public boolean getCanBeHurtThisTurn()`
+
+Returns (canBeHurtThisTurn)[] - ADD A LINK.
+
+#### `public void setCanBeHurtThisTurn(boolean b)`
+
+Sets (canBeHurtThisTurn)[] - ADD A LINK to the value given.
+
+#### `public void invokePostmethods()`
+
+Calls (filterPostmethods)[] - ADD A LINK, then invokes the newly set (possiblePostMethods)[] - ADD A LINK.
+
+#### `public void filterPossiblePostmethods()`
+
+Clears the (possiblePostmethods)[] - ADD A LINK array.
+
+Loops through the (allPostmethods)[] - ADD A LINK array and find if each meets its own requirements. Each one that does is added to the possiblePremethods array.
+
+#### `public void invokePremethods()`
+
+Calls (filterPremethods)[] - ADD A LINK, then invokes the newly set (possiblePremethods)[] - ADD A LINK.
+
+#### `public void filterPossiblePremethods()`
+
+Clears the (possiblePremethods)[] - ADD A LINK array.
+
+Loops through the (allPremethods)[] - ADD A LINK array and find if each meets its own requirements. Each one that does is added to the possiblePremethods array.
+
+#### `public void filterPossibleRewardMethods()`
+
+Clears the (possibleRewardMethods)[] - ADD A LINK array.
+
+Loops through the (allRewardMethods)[] - ADD A LINK array and find if each meets its own requirements. Each one that does is added to the possibleRewardMethods array.
+
+#### `public void invokeRewardMethods()`
+
+Calls (filterRewardMethods)[] - ADD A LINK, then invokes the newly set (possibleRewardMethods)[] - ADD A LINK.
+
+#### `public Object clone()`
+
+Returns a cloned version of this enemy.
+
+#### `public void attack(String customString)`
+
+Makes sure the player's (canBeHurtThisTurn)[] - ADD A LINK is false and that this enemy's (Strength)[] - ADD A LINK is greater than 0. If so, the call Player.attack(strength, customString).
+
+### Constructors
+
+#### `Enemy(String name, int hp, int str, int levelRequirement, ArrayList<Requirement> requirements, boolean finalBoss, ArrayList<TFMethod> premethods, ArrayList<TFMethod> postMethods, ArrayList<Reward> rewardMethods, ArrayList<EnemyAction> actions, ArrayList<CustomVariable> customVariables)`
+
+Sets the fields corresponding to each parameter.
+
+Filters out any invalid EnemyActions.
+
+## Class EnemyAction
+
+Stores methods and requirements of actions of the enemy.
+
+### Fields
+
+#### `private ArrayList<EnemyActionMethod> methods`
+
+Set to an empty ArrayList<EnemyActionMethod>.
+
+Stores all the methods.
+
+#### `private ArrayList<Requirement> requirements`
+
+Set to an empty ArrayList<Requirement>.
+
+Stores all requirements for this action.
+
+#### `private boolean valid`
+
+Set to true.
+
+Stores whether or not this action is valid (whether or not is has any methods).
+
+### Methods
+
+#### `public ArrayList<EnemyActionMethod> getMethods()`
+
+returns the (methods)[] - ADD A LINK.
+
+#### `public ArrayList<Requirement> getRequirements()`
+
+returns the (requirements)[] - ADD A LINK.
+
+#### `public boolean getvalid()`
+
+Returns (valid)[] - ADD A LINK.
+
+#### `public void invokeMethods()`
+
+Loops through all the methods and invokes them.
+
+### Constructors
+
+#### `EnemyAction(ArrayList<EnemyActionMethod> methods, ArrayList<Requirement> requirements)`
+
+Sets fields that correspond with each parameter.
+
+If this does not have any methods, then set valid to false.
+
+## Class EnemyActionMethod
+
+TFMethods are methods that are contained in ChoiceMethod arguments and fields, and arguments of all types of methods (Including TFMethods).
+
+### Fields
+
+#### `private ArrayList<Object> arguments`
+
+Set to null.
+
+Stores the arguments of this method.
+
+#### `private ArrayList<Class> argumentTypes`
+
+Set to null.
+
+Stores the classes of the (arguments)[] - ADD A LINK corresponding to index.
+
+#### `private ArrayList<Object> originalArguments`
+
+Set to null.
+
+Stores the original arguments that are passed through the (constructor)[] - ADD A LINK.
+
+This is needed because arguments that are methods are changed to their return values when they are invoked, so there needs to be a way to return them to their original state.
+
+#### `private Method method`
+
+Set to null.
+
+Stores the method that is invoked.
+
+#### `private Object field`
+
+Set to null.
+
+Stores either a TFMethod or a Field (java.lang.reflect.Field). If the field given in the pack is a method, then it will be a TFMethod, if it is a field, then the field will be a Field.
+
+#### `public Method getMethod()`
+
+returns the (method)[] - ADD A LINK.
+
+#### `public Object getField()`
+
+Returns the (field)[] - ADD A LINK.
+
+#### `public ArrayList<Object> getArguments()`
+
+returns the (arguments)[] - ADD A LINK.
+
+#### `public Object invokeMethod()`
+
+returns the output of the (method)[] - ADD A LINK.
+
+First, the game invokes all arguments that are methods and replaces the argument that the method occupied with its output. Next, the game determines if the (field)[] - ADD A LINK is a Field or a TFMethod. If it is a TFMethod, then it invokes the method and sets the fieldvalue to the output of the field method (the fieldvalue is a local variable, that is used in invoking the method). If it is a regular Field, then set fieldvalue to the value that the (field)[] - ADD A LINK stores.
+
+#### `public void resetArguments()`
+
+resetArguments sets the (arguments)[] - ADD A LINK to the (originalArguments)[] - ADD A LINK.
+
+The method loops through each argument and invokes resetArguments() on each TFMethod.
+
+It invokes resetArguments() on the field if it is a FieldMethod.
+
+### Constructors
+
+#### `EnemyActionMethod(Method method, ArrayList<Object> arguments, ArrayList<Class> argumentTypes, Object field)`
+
+Sets each field that corresponds with each parameter.
+
+## Class Display
+
+This class is used for displaying messages and errors to the user, getting color preferences, and storing the interfaces.
+
+This class has no constructors.
+
+### Fields
+
+#### `public static String packTabbing`
+
+Set to "".
+
+Stores the string printed before a packmessage (as if it is tabbed over).
+
+#### `public static String promptString`
+
+Set to " > ".
+
+Stores the prompt. Can be changed with (config)[] - ADD A LINK.
+
+#### `public static final String[] COLORNAMES`
+
+Set to {"black", "red", "green", "yellow", "blue", "purple", "cyan", "white"}.
+
+Stores the color names that the game allows. Each corresponds with a code in (COLORCODES)[] - ADD A LINK.
+
+#### `public static final String [] COLORCODES`
+
+Set to {"\u001B[30m", "\u001B[31m", "\u001B[32m", "\u001B[33m", "\u001B[34m", "\u001B[35m", "\u001B[36m", "\u001B[37m"}.
+
+Stores the ansi codes that correspond to a color name in (COLORNAMES)[] - ADD A LINK array.
+
+#### `public static final String RESET`
+
+Set to "\u001B[0m".
+
+Stores the ansi code to reset colors, backgrounds, and text styles.
+
+#### `public static final String BOLD`
+
+Set to "\u001B[1m]".
+
+Stores the ansi code to make the bold text style.
+
+#### `public static String previousCommandString`
+
+Set to "".
+
+Stores the player's previous input.
+
+#### `public static String previousCommand`
+
+Set to colorCodes[2] (green).
+
+Stores the color of the previous command when it is outputted.
+
+#### `public static String error`
+
+Set to colorCodes[1] (red).
+
+Stores the color of errors when outputted.
+
+#### `public static String warning`
+
+Set to colorCodes[3] (yellow).
+
+Stores the color of warnings when outputted.
+
+#### `public static String progress`
+
+Set to colorCodes[4] (blue).
+
+Stores the color of progress messages when outputted.
+
+#### `public static String output`
+
+Set to colorCodes[2] (green).
+
+Stores the color of output when outputted.
+
+#### `public static String prompt`
+
+Set to colorCodes[2] (green).
+
+Stores the color of the prompt when outputted.
+
+#### `public static boolean ANSI`
+
+Set to true.
+
+Stores whether or not ansi codes should be used. (They dont work int some terminals, so the user gets the option to disable it in (config)[] - ADD A LINK).
+
+#### `public static ArrayList<UiTag> interfaceTags`
+
+Set to an empty ArrayList<UiTag>.
+
+Stores the interface tags.
+
+#### `public static ArrayList<UserInterface> interfaces`
+
+Set to an empty ArrayList<UserInterface>.
+
+Stores the user interfaces.
+
+### Methods
+
+#### `public static void displayError(String e)`
+
+Displays the message given with "[Error] " in front.
+
+If (ANSI)[] - ADD A LINK is true, then the output will be styled.
+
+#### `public static void displayPackError(String e)`
+
+Displays the message given with (packtabbing)[] - ADD A LINK and "[PackError] " in front.
+
+If (ANSI)[] - ADD A LINK is true, then the output will be styled.
+
+#### `public static void displayPackMessage(String e)`
+
+Displays the message given with (packtabbing)[] - ADD A LINK and "[PackMessage] " in front.
+
+If (ANSI)[] - ADD A LINK is true, then the output will be styled.
+
+#### `public static void chancePackTabbing(boolean plusOrMinus)`
+
+If the boolean is true, then add 2 spaces to pack tabbing. If false, remove two spaces from pack tabbing.
+
+#### `public static void displayWarning(String e)`
+
+Displays the message given with "[Warning] " in front.
+
+If (ANSI)[] - ADD A LINK is true, then the output will be styled.
+
+#### `public static void displayOutputMessage(String e)`
+
+Displays the message.
+
+If (ANSI)[] - ADD A LINK is true, then the output will be styled.
+
+#### `public static void displayProgressMessage(String e)`
+
+Displays the message given with (packtabbing)[] - ADD A LINK and "[Progress] " in front.
+
+If (ANSI)[] - ADD A LINK is true, then the output will be styled.
+
+#### `public static void displayPreviousCommand()`
+
+Displays the (previousCommandString)[] - ADD A LINK given with "Previous choice: " in front.
+
+If (ANSI)[] - ADD A LINK is true, then the output will be styled.
+
+#### `public static void promptUser(String e)`
+
+Displays the (prompt)[] - ADD A LINK.
+
+If (ANSI)[] - ADD A LINK is true, then the output will be styled.
+
+#### `public static void achievementEarned(String name)`
+
+Displays the message with "You have earned the achievement " in front.
+
+If (ANSI)[] - ADD A LINK is true, then the output will be styled. This will be in bold.
+
+#### `public static void resetColors()`
+
+prints (RESET)[] - ADD A LINK to the console to reset styling if (ANSI)[] - ADD A LINK is enabled.
+
+#### `public static void clearScreen(String e)`
+
+prints ("\u001b[H \u001b[2J") to the console if (ANSI)[] - ADD A LINK is enabled. This moves the cursor back to the start of the console window and clears the screen.
+
+#### `public static void displayInterfaces()`
+
+Filters the current (location's)[] - ADD A LINK choices.
+
+Parses the interfaces of the current location and prints them to the screen.
+
+#### `public static void loadDesiredColors()`
+
+Loads colors from the display file in the config directory.
+
+It loads each color by key and value. The values should correspond with the names of the colors in (COLORNAMES)[] - ADD A LINK, which corresponds with a (COLORCODE)[] - ADD A LINK by index.
+
+If a line equals "disable", then colors are disabled. If a line equals "disableWarning", then the (color warning)[] - ADD A LINK is disabled.
+
+If the color warning is not disabled it will tell the user that, if they are using a console that does not support ANSI, then ANSI codes will start showing up everywhere, and that they can disable it in the display config file.
+
+## Class TFMethod
+
+TFMethods are methods that are contained in ChoiceMethod arguments and fields, and arguments of all types of methods (Including TFMethods).
+
+### Fields
+
+#### `private ArrayList<Object> arguments`
+
+Set to null.
+
+Stores the arguments of this method.
+
+#### `private ArrayList<Object> originalArguments`
+
+Set to null.
+
+Stores the original arguments that are passed through the (constructor)[] - ADD A LINK.
+
+This is needed because arguments that are methods are changed to their return values when they are invoked, so there needs to be a way to return them to their original state.
+
+#### `private Method method`
+
+Set to null.
+
+Stores the method that is invoked.
+
+#### `private Object field`
+
+Set to null.
+
+Stores either a TFMethod or a Field (java.lang.reflect.Field). If the field given in the pack is a method, then it will be a TFMethod, if it is a field, then the field will be a Field.
+
+#### `private ArrayList<Requirement> requirements`
+
+Set to null
+
+Stores all of the requirements of this TFMethod. It is only used by premethods and postmethods.
+
+### Methods
+
+#### `public ArrayList<Object> getArguments()`
+
+returns the (arguments)[] - ADD A LINK.
+
+#### `public Method getMethod()`
+
+returns the (method)[] - ADD A LINK.
+
+#### `public ArrayList<Requirement> getRequirements()`
+
+returns the (requirements)[] - ADD A LINK.
+
+#### `public Object invokeMethod()`
+
+returns the output of the (method)[] - ADD A LINK.
+
+First, the game invokes all arguments that are methods and replaces the argument that the method occupied with its output. Next, the game determines if the (field)[] - ADD A LINK is a Field or a TFMethod. If it is a TFMethod, then it invokes the method and sets the fieldvalue to the output of the field method (the fieldvalue is a local variable, that is used in invoking the method). If it is a regular Field, then set fieldvalue to the value that the (field)[] - ADD A LINK stores.
+
+#### `public void resetArguments()`
+
+resetArguments sets the (arguments)[] - ADD A LINK to the (originalArguments)[] - ADD A LINK.
+
+The method loops through each argument and invokes resetArguments() on each TFMethod.
+
+It invokes resetArguments() on the field if it is a FieldMethod.
+
+### Constructors
+
+#### `UiTag(String tag, Method method, ArrayList<Object> argument, Object field, ArrayList<Requirement> requirements)`
+
+Sets each field that corresponds with each parameter.
+
+## Class UserInterface
+
+Stores the string of a user interface
+
+### Fields
+
+#### `private String name`
+
+Set to null.
+
+Stores the name of the interface.
+
+#### `private String unparsedui`
+
+Set to null.
+
+Stores the interface that is unparsed (Still has raw tags inside).
+
+#### `private String ui`
+
+Set to null.
+
+Stores the interface that is parsed.
+
+### Methods
+
+#### `public String getName()`
+
+Returns (name)[] - ADD A LINK.
+
+#### `public String getParsedUi`
+
+Returns (ui)[] - ADD A LINK.
+
+#### `public void parseInterface()`
+
+Parses interface tags and replaces each tag with the output of that tags method.
+
+Tags must return and int, string, or arraylist.
+
+### Constructors
+
+#### `UserInterface(String name, String unparsedui)`
+
+Sets each field corresponding to each parameter.
