@@ -1231,7 +1231,7 @@ It invokes resetArguments() on the field if it is a FieldMethod.
 
 ### Constructors
 
-#### `TFMethod(Method method, ArrayList<Object>, ArrayList<Class> argumentTypes, Object field, ArrayList<Requirement> requirements)`
+#### `TFMethod(Method method, ArrayList<Object> arguments, ArrayList<Class> argumentTypes, Object field, ArrayList<Requirement> requirements)`
 
 Sets each field that corresponds with each parameter.
 
@@ -1490,7 +1490,7 @@ It invokes resetArguments() on the field if it is a FieldMethod.
 
 ### Constructors
 
-#### `TFMethod(Method method, ArrayList<Object>, ArrayList<Class> argumentTypes, Object field, ArrayList<Requirement> requirements)`
+#### `FieldMethod(Method method, ArrayList<Object> arguments, ArrayList<Class> argumentTypes, Object field, ArrayList<Requirement> requirements)`
 
 Sets each field that corresponds with each parameter.
 
@@ -1510,4 +1510,398 @@ Set to an empty ArrayList<UserInterface>.
 
 Stores all of the (interfaces)[] - ADD A LINK for the location in order of how they are printed.
 
-#### `private ArrayList<Choice> choices
+#### `private ArrayList<Choice> allChoices`
+
+Set to an empty ArrayList<Choice>.
+
+Stores all of the choices of the location.
+
+#### `private ArrayList<Choice> possibleChoices`
+
+Set to an empty ArrayList<Choice>.
+
+Stores all of the choices that meet their own requirements.
+
+#### `private ArrayList<TFMethod> allPremethods`
+
+Set to an empty ArrayList<TFMethod>.
+
+Stores all of the premethods of the location (methods that are invoked when the player moves to the location).
+
+#### `private ArrayList<TFMethod> prossiblePremethods`
+
+Set to an empty ArrayList<TFMethod>.
+
+Stores all of the premethods that meet their own requirements.
+
+#### `private ArrayList<TFMethod> allPostmethods`
+
+Set to an empty ArrayList<TFMethod>.
+
+Stores all of the postmethods of the location (methods that are invoked when the players leaves the location).
+
+#### `private ArrayList<TFMethod> possiblePostmethods`
+
+Set to an empty ArrayList<TFMethod>.
+
+Stores all of the postmethods that meet their own requirements.
+
+### Methods
+
+#### `public String getName()`
+
+Returns the location's (name)[] - ADD A LINK.
+
+#### `public ArrayList<UserInterface> getInterfaces()`
+
+Returns the location's (interfaces)[] - ADD A LINK.
+
+#### `public ArrayList<Choice> getAllChoices()`
+
+Returns (allChoices)[] - ADD A LINK.
+
+#### `public ArrayList<Choice> getPossibleChoices()`
+
+Returns (possibleChoices)[] - ADD A LINK.
+
+#### `public ArrayList<TFMethod> getPremethods()`
+
+returns (possiblePremethods)[] - ADD A LINK.
+
+#### `public ArrayList<TFMethod> getPostmethods()`
+
+returns (possiblePostmethods)[] - ADD A LINK.
+
+#### `public void invokePremethods()`
+
+Filters out the premethods that do not meet their own requirements with (filterPremethods())[] - ADD A LINK, then loops through all of the (possiblePremethods)[] - ADD A LINK and invokes their methods.
+
+#### `public void filterPremethods()`
+
+The game first clears the (possiblePremethods)[] - ADD A LINK array.
+
+Loops through all of the (premethods)[] - ADD A LINK and invokes their requirement methods to determine if they meet the requirements. If so, then it adds the premethod to (possiblePremethods)[] - ADD A LINK.
+
+#### `public void invokePostmethods()`
+
+Filters out the postmethods that do not meet their own requirements with (filterPostmethods())[] - ADD A LINK, then loops through all of the (possiblePostmethods)[] - ADD A LINK and invokes their methods.
+
+#### `public void filterPostmethods()`
+
+The game first clears the (possiblePostmethods)[] - ADD A LINK array.
+
+Loops through all of the (postmethods)[] - ADD A LINK and invokes their requirement methods to determine if they meet the requirements. If so, then it adds the postmethod to (possiblePostmethods)[] - ADD A LINK.
+
+#### `public void filterPossibleChoices()`
+
+The game first clears the (possibleChoices)[] - ADD A LINK array.
+
+Loops through all of the (choices)[] - ADD A LINK and invokes their requirement methods to determine if they meet the requirements. If so, then it adds the choices to (possibleChoices)[] - ADD A LINK.
+
+### Constructors
+
+#### `Location(String name, ArrayList<UserInterface> interfaces, ArrayList<Choice> choices, ArrayList<TFMethod> premethods, ArrayList<TFMethod> postmethods)`
+
+Sets all of the fields with corresponding
+
+## Class Choice
+
+Choices store the methods and requirements that each choice needs.
+
+### Field
+
+#### `private String name`
+
+Set to null.
+
+Stores the name of the choice.
+
+#### `private String description`
+
+Set to null.
+
+Stores the description of the choice.
+
+#### `private String usage`
+
+Set to null.
+
+Stores the usage of the choice.
+
+#### `private String output`
+
+Set to null.
+
+Stores the output of the choice (The name, description, and usage).
+
+#### `private ArrayList<ChoiceMethod> methods`
+
+Set to an empty ArrayList<ChoiceMethod>.
+
+Stores the methods of the choice.
+
+#### `private ArrayList<Requirement> requirements`
+
+Set to an empty ArrayList<Requirement>.
+
+Stores the requirements for the choice to be shown and chosen.
+
+#### `public String getName()`
+
+returns the (name)[] - ADD A LINK.
+
+#### `public String getDescription()`
+
+returns the (description)[] - ADD A LINK.
+
+#### `public String getUsage()`
+
+Returns the (usage)[] - ADD A LINK.
+
+#### `public String getOutput()`
+
+Returns the (output)[] - ADD A LINK.
+
+#### `public void setOutput(String o)`
+
+Sets (output)[] - ADD A LINK to the value of o.
+
+#### `public ArrayList<ChoiceMethod> getMethods()`
+
+Returns the (methods)[] - ADD A LINK.
+
+#### `public ArrayList<requirement> getRequirements()`
+
+Returns the (requirements)[] - ADD A LINK.
+
+#### `public boolean invokeMethod(ArrayList<String> inputArgs)`
+
+loops through each (ChoiceMethod)[] - ADD A LINK and calls putInputInArguments() to put the input into the methods, then loops through them again to invoke them after checking to make sure they meet their (requirements)[] - ADD A LINK.
+
+### Constructors
+
+#### `Choice(String name, String description, String usage, ArrayList<ChoiceMethod> methods, ArrayList<Requirement> requirements)`
+
+Sets each value corresponding to the parameters.
+
+Sets the output to:
+```
+   name + "\n" +
+   "\tdesc  - " + description + "\n" +
+   "\tusage - " + usage;
+```
+
+## Class ChoiceMethod
+
+ChoiceMethods are methods that are contained in (choice)[] - ADD A LINK method arrays.
+
+### Fields
+
+#### `private ArrayList<Object> arguments`
+
+Set to null.
+
+Stores the arguments of this method.
+
+#### `private ArrayList<Class> argumentTypes`
+
+Set to null.
+
+Stores the classes of the (arguments)[] - ADD A LINK corresponding to index.
+
+#### `private ArrayList<Object> originalArguments`
+
+Set to null.
+
+Stores the original arguments that are passed through the (constructor)[] - ADD A LINK.
+
+This is needed because arguments that are methods are changed to their return values when they are invoked, so there needs to be a way to return them to their original state.
+
+#### `private Method method`
+
+Set to null.
+
+Stores the method that is invoked.
+
+#### `private Object field`
+
+Set to null.
+
+Stores either a TFMethod or a Field (java.lang.reflect.Field). If the field given in the pack is a method, then it will be a TFMethod, if it is a field, then the field will be a Field.
+
+#### `private ArrayList<Requirement> requirements`
+
+Set to null
+
+Stores all of the requirements of this TFMethod. It is only used by premethods and postmethods.
+
+### Methods
+
+#### `public ArrayList<Object> getArguments()`
+
+returns the (arguments)[] - ADD A LINK.
+
+#### `public Method getMethod()`
+
+returns the (method)[] - ADD A LINK.
+
+#### `public ArrayList<Requirement> getRequirements()`
+
+returns the (requirements)[] - ADD A LINK.
+
+#### `public Object invokeMethod()`
+
+returns the output of the (method)[] - ADD A LINK.
+
+First, the game invokes all arguments that are methods and replaces the argument that the method occupied with its output. Next, the game determines if the (field)[] - ADD A LINK is a Field or a TFMethod. If it is a TFMethod, then it invokes the method and sets the fieldvalue to the output of the field method (the fieldvalue is a local variable, that is used in invoking the method). If it is a regular Field, then set fieldvalue to the value that the (field)[] - ADD A LINK stores.
+
+#### `public int putInputInArguments(ArrayList<String> inputArgs, int inputArgsIndex)`
+
+The method replaces any placeholders ("%ph%") with inputArgs and replaces any placeholders in any arguments that are TFMethods.
+
+This is only called if it is a child of a ChoiceMethod or a distant child of one.
+
+If everything goes well, the method returns the inputArgsIndex.
+The method returns -1 if there were not enough inputArgs to fill the (arguments)[] - ADD A LINK array to the correct size (The size of the (argumentTypes)[] - ADD A LINK array).
+
+If an argument (not the inputArgs) is null, the game just places null into the new methodArgs array.  
+If an argument is just a regular argument, the game just places the argument into the new methodArgs array.  
+If an argument is a TFMethod, the the game invokes putInputInArguments() on it (Replaces placeholders with the inputArgs). If a -1 is returned from this, then return a -1, because that means there is a problem.
+If an argument is a placeholder ("%ph%"), then the game does inputArgs.get(inputArgsIndex), casts the output to the (argumentType), and increases inputArgsIndex by one.
+When done, (arguments)[] - ADD A LINK is set to methodArgs.
+
+If the field is a FieldMethod, then invoke putInputInArguments on it (Which just does the exact same thing as explained here). If that returns -1, then return -1, because that means there is a problem (Likely from not enough input arguments).
+
+#### `public void resetArguments()`
+
+resetArguments sets the (arguments)[] - ADD A LINK to the (originalArguments)[] - ADD A LINK.
+
+The method loops through each argument and invokes resetArguments() on each TFMethod.
+
+It invokes resetArguments() on the field if it is a FieldMethod.
+
+### Constructors
+
+#### `ChoiceMethod(Method method, ArrayList<Object> arguments, ArrayList<Class> argumentTypes, Object field, ArrayList<Requirement> requirements)`
+
+Sets each field that corresponds with each parameter.
+
+## Class Armor extends Item
+
+The class for armor items.
+
+### Fields
+
+Default variables can be changed in (packs)[] - ADD A LINK.
+
+#### `public static String defaultName`
+
+Set to "armorName" by default.
+
+Stores the default armor name.
+
+#### `public static double defaultProtectionAmount`
+
+Set to 0.0 by default.
+
+Stores the default protectionAmount.
+
+#### `public static String defaultDescription`
+
+Set to "An armor piece".
+
+Stores the default description.
+
+#### `private final String ITEMTYPE`
+
+Set to "tool".
+
+Stores the item type, cannot be changed.
+
+#### `private String name`
+
+Set to (defaultName)[] - ADD A LINK.
+
+Stores the name of the armor.
+
+#### `private double protectionAmount`
+
+Set to (defaultProtectionAmount)[] - ADD A LINK.
+
+Stores the amount of protection the armor give (2.3 is 2.3% protection).
+
+#### `private String description`
+
+Set to (defaultDescription)[] - ADD A LINK.
+
+Stores the description of the armor.
+
+#### `private ArrayList<CustomVariable> customVariables`
+
+Set to an empty ArrayList<CustomVariable>.
+
+Stores the (customVariables)[] - ADD A LINK of this item.
+
+### Methods
+
+#### `public Object getCustomVariableByName(String name)`
+
+Makes sure the name given is not null. If it is, then returns null.
+
+Loops through (customVariables)[] - ADD A LINK and returns the value of the variable it finds.
+
+#### `public void setCustomVariableByName(String name, Object value)`
+
+Makes sure the name given is not null. If it is, then it stops there.
+
+Loops through (customVariables)[] - ADD A LINK and sets the value of the variable it finds to the value given.
+
+#### `public String getItemType()`
+
+Returns (ITEMTYPE)[] - ADD A LINK.
+
+#### `public String getName()`
+
+Returns (name)[] - ADD A LINK.
+
+#### `public String getDescription()`
+
+Returns (description)[] - ADD A LINK.
+
+#### `public void setDescription(String s)`
+
+Sets the (description)[] - ADD A LINK to the string given.
+
+#### `public double getProtectionAmount()`
+
+returns (protectionAmount)[] - ADD A LINK.
+
+#### `public void setProtectionAmount(double a)`
+
+Sets (protectionAmount) to the value given. If the value is below 0, then the value is set to 0.
+
+#### `public String getSimpleOutput()`
+
+returns the simple output:
+```
+name + " -\n" +
+"  type:  " + ITEMTYPE + "\n" +
+"  protection amount: " + protectionAmount + "\n";
+```
+
+#### `public String getOutput()`
+
+Returns the output:
+name + " -\n" +
+    "  desc:  " + description + "\n" +
+    "  type:  " + ITEMTYPE + "\n" +
+    "  protection amount:  " + protectionAmount + "%\n";
+    and any customVariables that have (inOutput)[] - ADD A LINK set to true).
+
+### Constructors
+
+#### `Armor(String name, String description, double protectionAmount, ArrayList<CustomVariable> customVariables`
+
+Sets each field the corresponds with each parameter.
+
+## Class
