@@ -357,6 +357,7 @@ Enemy Packs are packs that modify/add/remove enemies.
 They change the fights in the game.
 
 The `name` stores the name of the enemy. Required.  
+The `description` stores the description of the enemy. Required.
 The `health` stores the health of the enemy. Required.  
 The `maxhealth` stores the maximum health of the enemy. Required.  
 The `strength` stores the strength of the enemy. Required.  
@@ -372,6 +373,7 @@ An Example of an enemy. The example is of the man enemy, the first enemy added t
 ```json
 {
     "name" : "Insane_Man",
+    "description" : "A man that is insane",
     "health" : "50",
     "maxhealth" : "50",
     "strength" : "10",
@@ -491,51 +493,55 @@ Example: `"playerCoins" : "10"`
 All Values:
 
 Player Values:
-player default coins: `playerCoins`.  
-player default magic: `playerMagic`.  
-player default metal scraps: `playerMetalscraps`.  
-player default strength: `playerStrength`.  
-player default health: `playerHp`.  
-player default max health: `playerMaxhp`.  
-player default health potions: `playerHealthPotions`.  
-player default strength potions: `playerStrengthPotions`.  
-player default invincibility potions: `playerInvinciblityPotions`.  
-default health that health potions give: `playerHpHealthPotionsGive`.  
-default number of double strength turns that strength potions give: `playerTurnsStrengthPotionsGive`.   
-default number of invincible turns that invincibility potions give: `playerTurnsInvincibilityPotionsGive`.  
-default number of turns with double strength that the player has when the game starts: `playerTurnsWithStrengthLeft`.  
-default number of turns with invincibility that the player has when the game starts: `playerTurnsWithInvincibilityLeft`.  
+coins: `coins`.  
+magic: `magic`.  
+metal scraps: `metalscraps`.  
+strength: `strength`.  
+health: `health`.  
+max health: `maxhp`.  
+health potions: `healthPotions`.  
+strength potions: `strengthPotions`.  
+invincibility potions: `invinciblityPotions`.  
+health that health potions give: `hpHealthPotionsGive`.  
+number of double strength turns that strength potions give: `turnsStrengthPotionsGive`.   
+number of invincible turns that invincibility potions give: `turnsInvincibilityPotionsGive`.  
+number of turns with double strength that the player has when the game starts: `turnsWithStrengthLeft`.  
+number of turns with invincibility that the player has when the game starts: `turnsWithInvincibilityLeft`.  
+strength potion multiplier: `strengthPotionMultiplier`.
 
 Enemy Values:
-enemy default name: `enemyName`.  
-enemy default health: `enemyHp`.  
-enemy default max health: `enemyMaxhp`.  
-enemy default strength: `enemyStrength`.  
-enemy default level requirement: `enemyLevelRequirement`.  
+name: `name`.  
+health: `health`.  
+max health: `maxhp`.  
+strength: `strength`.  
+level requirement: `levelRequirement`.  
+description: `description`.
 
 Item Values:
-item default name: `itemName`.  
-item default description: `itemDescription`.  
+name: `name`.  
+description: `description`.  
 
 Weapon values:
-weapon default name: `weaponName`.
-weapon default description: `weaponDescription`.  
-weapon default damage: `weaponDamage`.  
-weapon default critical hit chance: `weaponCritChance`.
-weapon default miss chance: `weaponMissChance`.
+name: `name`.
+description: `description`.  
+damage: `damage`.  
+critical hit chance: `critChance`.
+miss chance: `missChance`.
+durability: `durability`.
 
 Armor Values:
-armor default name: `armorName`.
-armor default description: `armorDescription`.
-armor default protection amount: `armorProtectionAmount`.
+name: `name`.
+description: `description`.
+protection amount: `protectionAmount`.
 
 Tool Values:
-tool default name: `toolName`.
-tool default description: `toolDescription`.
+name: `name`.
+description: `description`.
+durability: `durability`.
 
 Special Item Values:
-special item default name: `specialItemName`.
-special item default description: `specialItemDescription`.
+name: `name`.
+description: `description`.
 
 ## Custom Values
 
