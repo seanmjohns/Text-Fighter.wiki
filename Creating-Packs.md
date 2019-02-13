@@ -105,13 +105,21 @@ Methods that are arguments work just like regular methods. They can also contain
 
 Special types have reserved character patterns that should not be used if they are not used for their intended purpose
 
+##### Objects
+
+Some methods require Objects as parameters. Using the `*` character (asterisk) before the number that indicates type will indicate that the method that the argument is used for wants an Object in that parameter position. The argument that corresponds to that will not be casted to Object, but stay the same. Needed for the use of the set custom variable methods in enemy, player, and all item classes.
+
+Syntax: `*[number]`
+
+Example: `*3`
+
 ##### Placeholders
 
 Placeholders are intended to be inputted by the user. Any argument that is not specified (And has a corresponding argumentType) needs to have a place holder
 
 Syntax: `%ph%`
 
-They are put inside the arguments array like all 
+They are put inside the arguments array like all regular arguments.
 
 ##### The Null Type
 
