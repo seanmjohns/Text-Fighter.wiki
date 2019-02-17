@@ -18,6 +18,10 @@ It gives the user information about what happened and if the he/she made any mis
 The last command given is shown above the output messages.   
 The default color is green.
 
+## Death
+
+When the player's health goes below 1, then the player dies and respawns in the in game menu location with half of their coins gone.
+
 ## Winning the game
 
 The game is beaten when the final boss has been killed.  
