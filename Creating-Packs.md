@@ -149,6 +149,9 @@ You should invest a few minutes in learning the json syntax if you are planning 
 
 See the Omit section for omitting things.
 
+Required locations: menu, saves, start.  
+They need to keep their name, but they can be edited. If their name is changed, a NullPointerException will be thrown sometime in the game.
+
 Example:
 
 ```json
@@ -637,7 +640,7 @@ File example - All methods are located in the `deathmethods` array
 
 Omit files omit enemies, locations, and interfaces with names specified in the file.
 
-The file should be called `omit.txt` or the game will not be able to find it. Place them in their respective packs.
+The file should be called `omit.txt` or the game will not be able to find it. Place them in their respective pack directories.
 
 All you have to do is write the name of the thing to be omitted in the file on it's own line.
 
