@@ -13,10 +13,10 @@ To test any packs you make, all you need to do is specify them in the packs file
    - [Basic Parts](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#basic-parts)
    - [Different Types](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#different-types)
    - [Arguments](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Arguments)
- - [Locations](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Mod-Packs)
- - [Interfaces](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Interface-Packs)
- - [Tags](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#tags)
- - [Enemies](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Enemy-Packs)
+ - [Locations](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Locations)
+ - [Interfaces](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Interfaces)
+ - [Tags](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Tags)
+ - [Enemies](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Enemies)
  - [Items](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Items)
  - [Default Values](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Default-Values)
  - [Custom Values](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Custom-Values)
@@ -112,7 +112,7 @@ Special types have reserved character patterns that should not be used if they a
 
 Some methods require Objects as parameters. Using the `*` character (asterisk) before the number that indicates type will indicate that the method that the argument is used for wants an Object in that parameter position. The argument that corresponds to that will not be casted to Object, but stay the same. Needed for the use of the set custom variable methods in enemy, player, and all item classes.
 
-Syntax: `*[number]`
+Syntax: `*[type]`
 
 Example: `*3`
 
@@ -130,7 +130,7 @@ They are put inside the arguments array like all regular arguments except the ar
 
 The null type is special because it is put into the pack files in a specific way. To put the `null` type in the arguments array, put `%null%`. Do not change the ArgumentTypes array, this should match with the corresponding method. Note that the null type cannot be entered by the user.
 
-## Mod Packs
+## Locations
 
 Mod Packs are packs that modify/add/remove locations.  
 They change the basic functionality of the game.
@@ -272,7 +272,7 @@ Example:
 
 
 
-## Interface Packs
+## Interfaces
 
 Interface Packs are packs that modify/add/remove interfaces.  
 They change the look and feel the of the game.
@@ -364,7 +364,7 @@ Tags cannot be omitted, as there is no reason to omit them.
     ]
 }
 ```
-## Enemy Packs
+## Enemies
 
 Enemy Packs are packs that modify/add/remove enemies.
 They change the fights in the game.
