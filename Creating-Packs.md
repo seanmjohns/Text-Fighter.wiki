@@ -23,7 +23,7 @@ To test any packs you make, all you need to do is specify them in the packs file
  - [Death Methods](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Death-Methods)
  - [Omit Files](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#omittxt-files)
 
-All `methods` of all pack types (eg. methods, requirements, enemy actions, premethods, postmethods, rewardmethods) are restricted to String, int and boolean types. They correspond with 0, 1, and 2.  
+All `methods` of all pack types (eg. methods, requirements, enemy actions, premethods, postmethods, rewardmethods) are restricted to String, int, double, boolean, and Class types. They correspond with 0, 1, 2, 3, and 4.  
 
 ## Mod Pack Structure
 
