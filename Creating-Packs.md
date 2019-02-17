@@ -13,13 +13,14 @@ To test any packs you make, all you need to do is specify them in the packs file
    - [Basic Parts](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#basic-parts)
    - [Different Types](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#different-types)
    - [Arguments](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Arguments)
- - [Mod Packs](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Mod-Packs)
- - [Interface Packs](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Interface-Packs)
-   - [Tags](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#tags)
- - [Enemy Packs](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Enemy-Packs)
+ - [Locations](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Mod-Packs)
+ - [Interfaces](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Interface-Packs)
+ - [Tags](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#tags)
+ - [Enemies](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Enemy-Packs)
  - [Items](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Items)
  - [Default Values](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Default-Values)
  - [Custom Values](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Custom-Values)
+ - [Death Methods](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Death-Methods)
  - [Omit Files](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#omittxt-files)
 
 All `methods` of all pack types (eg. methods, requirements, enemy actions, premethods, postmethods, rewardmethods) are restricted to String, int and boolean types. They correspond with 0, 1, and 2.  
@@ -65,6 +66,8 @@ PackageName
     - ...
   - tags
     - tags.json
+  - deathmethods
+    - deathmethods.json
 ```
 
 ## Methods
@@ -115,11 +118,13 @@ Example: `*3`
 
 ##### Placeholders
 
-Placeholders are intended to be inputted by the user. Any argument that is not specified (And has a corresponding argumentType) needs to have a place holder
+Placeholders are intended to be inputted by the user. Any argument that is not specified (And has a corresponding argumentType) needs to have a place holder. A number follows the character pattern that specifies array index in the player's input. If no number is given, then it is treated as a normal argument.
 
-Syntax: `%ph%`
+Syntax: `%ph%[indexOfPlayerInput]`
 
-They are put inside the arguments array like all regular arguments.
+Example: `%ph%0` - This placeholder gets the 1st argument of the player's input (not the choice, but the first argument)
+
+They are put inside the arguments array like all regular arguments except the argumentType should be the type inputted by the user.
 
 ##### The Null Type
 
@@ -415,7 +420,7 @@ An Example of an enemy. The example is of the man enemy, the first enemy added t
 }
 ```
 
-## Achievement Packs
+## Achievements
 
 Achievement packs hold achievements. Achievements are tested every time the user enters a choice.  
 They reward the user with things like experience, coins, and anything that the player can obtain.
@@ -430,15 +435,16 @@ Example of the 'magician' achievement (When the player gains the ManaPouch). It 
 {
 
     "name" : "magician",
+    "description" : "Obtained by getting the Mana Pouch special item",
 
     "requirements" : [
         {
             "method" : "isCarryingSpecialItem",
             "class" : "org.textfighter.Player",
-            "field" : "player",
-            "fieldclass" : "org.textfighter.TextFighter",
             "arguments" : ["ManaPouch"],
-            "argumentTypes" : ["0"]
+            "argumentTypes" : ["0"],
+            "field" : "player",
+            "fieldclass" : "org.textfighter.TextFighter"
         }
     ],
 
@@ -566,15 +572,66 @@ They are located in the `rootOfPack/customVariables/` directory.
 Example of a player custom values file (It only has one custom value but you can have more):
 ```json
 {
-    {
-        "name" : "throwingKnives",
-        "value" : "1",
-        "valueType" : "int"
+    "values" : [
+        {
+            "name" : "throwingKnives",
+            "value" : "1",
+            "valueType" : "int"
 
-    }
+        }
+    ]
 }
 ```
 (Ignore the red thing that indicates a syntax error, it is still fine.)
+
+## Death Methods
+
+Death methods are methods that are invoked when the player dies. They are invoked after the player has been moved back to the menu and the player's health has been reset to default health.
+
+File structure:
+```
+Pack root
+  - ...
+  - deathmethods
+    - deathmethods.json
+```
+
+They are created like regular methods but contain one extra required key: "id". It is a string that is used to identify the method. They are used to override default death methods and omit them in omit.txt files.
+
+File example - All methods are located in the `deathmethods` array
+```json
+
+{
+    "deathmethods" : [
+        {
+            "id" : "divideCoinsByTwo",
+            "method" : "decreaseCoins",
+            "class" : "org.textfighter.Player",
+            "arguments" : [
+                {
+                    "method" : "calculateFromTwoIntegers",
+                    "class" : "org.textfighter.PackMethods",
+                    "arguments" : [
+                        {
+                            "method" : "getCoins",
+                            "class" : "org.textfighter.Player",
+                            "field" : "player",
+                            "fieldclass" : "org.textfighter.TextFighter"
+                        }
+                        "/",
+                        "2"
+                    ],
+                    "argumentTypes" : ["1","0","1"],
+                }
+            ],
+            "argumentTypes" : ["1"],
+            "field" : "player",
+            "fieldclass" : "org.textfighter.TextFighter"
+        }
+    ]
+}
+
+```
 
 ## Omit.txt Files
 
