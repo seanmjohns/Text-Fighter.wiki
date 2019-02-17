@@ -505,7 +505,7 @@ The values can be put in at any order.
 
 Syntax: `"key" : "value"`
 
-Example: `"playerCoins" : "10"`
+Example: `"coins" : "10"`
 
 All Values:
 
