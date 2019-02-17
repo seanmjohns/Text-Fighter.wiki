@@ -12,9 +12,9 @@ Clone the repository: `git clone https://github.com/pigcoder3/Text-Fighter.git`
 
 Go to the repository: `cd Text-Fighter`
 
-Then launch the game: `./run.sh --compile`
+Compile the game: `make compile` (Just doing `make` will compile it automatically)
 
-After compiling the game for the first time, you dont need to compile again (Unless there is a code change): `./run.sh`
+After compiling the game for the first time, you don't need to compile again: `make run` This will just run the game.
 
 [How To Play](https://github.com/pigcoder3/Text-Fighter/wiki/How-To-Play)
 
@@ -24,5 +24,4 @@ After compiling the game for the first time, you dont need to compile again (Unl
  - [How To Play](https://github.com/pigcoder3/Text-Fighter/wiki/How-To-Play)
  - [Saving](https://github.com/pigcoder3/Text-Fighter/wiki/Saving)
  - [Config](https://github.com/pigcoder3/Text-Fighter/wiki/Configuration)
- - [Special Items](https://github.com/pigcoder3/Text-Fighter/wiki/Special-Items)
- - [Creating Modpacks](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs)
+ - [Creating Packs](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs)
