@@ -18,6 +18,12 @@ It gives the user information about what happened and if the he/she made any mis
 The last command given is shown above the output messages.   
 The default color is green.
 
+## Saving
+
+The game must be saved manually. To save in the default pack, you must go to the menu (not the start menu), and select the "savegame" choice to save the game. To save in other packs, consult their guides.
+
+The save files are located in the saves directory at the root of the repository.
+
 ## Death
 
 When the player's health goes below 1, then the player dies and respawns in the in game menu location with half of their coins gone.
