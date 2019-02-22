@@ -21,6 +21,7 @@ To test any packs you make, all you need to do is specify them in the packs file
  - [Default Values](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Default-Values)
  - [Custom Values](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Custom-Values)
  - [Death Methods](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Death-Methods)
+ - [Level Up Methods](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Level-up-Methods)
  - [Omit Files](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#omittxt-files)
 
 All `methods` of all pack types (eg. methods, requirements, enemy actions, premethods, postmethods, rewardmethods) are restricted to String, int, double, boolean, and Class types. They correspond with 0, 1, 2, 3, and 4.  
@@ -68,6 +69,8 @@ PackageName
     - tags.json
   - deathmethods
     - deathmethods.json
+  - levelupmethods
+    - levelupmethods.json
 ```
 
 ## Methods
@@ -80,7 +83,7 @@ The basic parts of methods are `method`, `class`, `field`, `fieldclass`, `argume
 
 `method` stores the method that is used.  
 `class` stores the class that contains the `method`.  
-`field` stores the field that the function acts upon. Fields can also be methods (That contain the same parts as normal methods) that generally return things like elements inside an array (Like the player's inventory). If the field is a method, then the fieldclass should not be given.  
+`field` stores the field that the function acts upon. Fields can also be methods (That contain the same parts as normal methods) that generally return things like elements inside an array (Like the player's inventory). If the field is a method, then the fieldclass is not required.  
 `fieldclass` stores that class that contains the `field`.  
 `arguments` are the arguments that are given to the methods.  
 `argumentTypes` are the `arguments` types so that the game knows what method you are talking about.  
@@ -93,7 +96,7 @@ Reward methods have an extra key: `chance`. It is the probability that the metho
 
 Requirement methods do not have extra keys. They are tested to determine if something can be used (eg. enemy, method).
 
-Enemyaction methods are invoked at a random chance. They chance that an action is invoked decreases when there are more actions. One action is autmatically possible: attack. It invokes the damage method in player with the amount of strength the enemy has.  
+Enemyaction methods are invoked at a random chance. They chance that an action is invoked decreases when there are more actions. One action is automatically possible: attack (not included in the mods). It invokes the damage method in player with the amount of strength the enemy has.  
 
 ### Arguments
 
@@ -272,8 +275,6 @@ Example:
     ]
 }
 ```
-
-
 
 ## Interfaces
 
