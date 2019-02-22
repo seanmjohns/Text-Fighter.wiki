@@ -22,6 +22,5 @@ After compiling the game for the first time, you don't need to compile again: `m
 
  - [Launching The Game](https://github.com/pigcoder3/Text-Fighter/wiki/Launching-the-Game)
  - [How To Play](https://github.com/pigcoder3/Text-Fighter/wiki/How-To-Play)
- - [Saving](https://github.com/pigcoder3/Text-Fighter/wiki/Saving)
  - [Config](https://github.com/pigcoder3/Text-Fighter/wiki/Configuration)
  - [Creating Packs](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs)
