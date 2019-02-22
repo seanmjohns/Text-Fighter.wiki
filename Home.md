@@ -6,7 +6,7 @@ It is intended to be played on linux or macos.
 
 ## Getting started
 
-First, make sure you have the latest (recommended) version of [java](https://www.java.com/en/) installed.
+First, make sure you have the latest (recommended) version of [java](https://adoptopenjdk.net/) installed.
 
 Clone the repository: `git clone https://github.com/pigcoder3/Text-Fighter.git`
 
