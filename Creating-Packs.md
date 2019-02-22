@@ -634,6 +634,53 @@ File example - All methods are located in the `deathmethods` array
     ]
 }
 
+## Level up Methods
+
+Level up methods are methods that are invoked when the player levels up.
+
+File structure:
+```
+Pack root
+  - ...
+  - levelupmethods
+    - levelupmethods.json
+```
+
+They are created like regular methods but contain one extra required key: "id". It is a string that is used to identify the method. They are used to override default death methods and omit them in omit.txt files.
+
+File example - All methods are located in the `levelupmethods` array
+```json
+
+{
+    "levelupmethods" : [
+        {
+             "id" : "increaseMaxHealth",
+             "method" : "setMaxHp",
+             "class" : "org.textfighter.Player",
+             "arguments" : [
+                 {
+                     "method" : "calculateFromTwoIntegers",
+                     "class" : "org.textfighter.PackMethods",
+                     "arguments" : [
+                         {
+                             "method" : "getMaxHp",
+                             "class" : "org.textfighter.Player",
+                             "field" : "player",
+                             "fieldclass" : "org.textfighter.TextFighter"
+                         },
+                         "+",
+                         "10"
+                     ],
+                     "argumentTypes" : ["1","0","1"]
+                 }
+             ],
+             "argumentTypes" : ["1"],
+             "field" : "player",
+             "fieldclass" : "org.textfighter.TextFighter"
+         },
+     ]
+}
+
 ```
 
 ## Omit.txt Files
