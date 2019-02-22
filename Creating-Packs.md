@@ -634,6 +634,8 @@ File example - All methods are located in the `deathmethods` array
     ]
 }
 
+```
+
 ## Level up Methods
 
 Level up methods are methods that are invoked when the player levels up.
