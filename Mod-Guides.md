@@ -124,6 +124,9 @@ Basic info:
 Obtaining:
     Information about how to obtain this special item (Or just say "Cannot be obtained" if it cannot be).
 
+Use:
+    Explain the importance of the special item.
+
 More Info:
     Anything that does not go in the other categories.
 ````
