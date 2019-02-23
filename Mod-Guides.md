@@ -160,6 +160,7 @@ Extra Info:
 ## Enemies
 
 Enemy guide pages should conform to a specific format so that they are easier to read.
+Preactions are premethods and postactions and postmethods.
 
 ```
 Basic Info:
@@ -179,6 +180,12 @@ Special Actions:
 
 Rewards:
     Explain any rewards that can be received from the enemy. Be sure to include chance of receiving it.
+
+Preactions:
+    Explain any methods that are invoked when the player starts the fight.
+
+Postactions:
+    Explain any methods that are invoked when the enemy dies.
 
 Extra Info:
     Anything that does not go in the other categories.
