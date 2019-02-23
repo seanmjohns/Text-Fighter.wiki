@@ -8,6 +8,8 @@ To test any packs you make, all you need to do is specify them in the packs file
 
 To create guides for your mods, go to the [mod guides](https://github.com/pigcoder3/Text-Fighter/wiki/Mod-Guides)(Not Done) page.
 
+You should invest a few minutes in learning the [json](https://json.org/) syntax if you are planning to create a pack so that nothing messes up. The syntax is very simple.
+
 # Table of Contents
 
  - [Mod Package Structure](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Mod-Pack-Structure)
@@ -98,7 +100,7 @@ Reward methods have an extra key: `chance`. It is the probability that the metho
 
 Requirement methods do not have extra keys. They are tested to determine if something can be used (eg. enemy, method).
 
-Enemyaction methods are invoked at a random chance. They chance that an action is invoked decreases when there are more actions. One action is automatically possible: attack (not included in the mods). It invokes the damage method in player with the amount of strength the enemy has.  
+Enemyaction methods are invoked at a random chance. The chance that an action is invoked decreases when there are more actions. One action is automatically possible: attack (not included in the mods). It invokes the damage method in player with the amount of strength the enemy has.  
 
 ### Arguments
 
@@ -148,9 +150,9 @@ They change the basic functionality of the game.
 
 `requirements` are methods. They have an extra key: `neededBoolean`. These work just like the methods of the choices, except that the player does not input arguments. `neededBoolean` stores the boolean that is needed for the requirement to be met. You can have as many requirements as you like.
 
-`premethods` work just like the requirements except that they executed when the user goes to the location.
+`premethods` Are methods that are invoked when the player moves to this location.
 
-You should invest a few minutes in learning the json syntax if you are planning to create a pack so that nothing messes up. The syntax is very simple.
+`postmethods`  Are methods that are invoked when the player leaves this location.
 
 See the Omit section for omitting things.
 
