@@ -6,14 +6,14 @@ All information files should be plain text files.
 
 ## Table Of Contents
  - [Guide Directory Structure](https://github.com/pigcoder3/Text-Fighter/wiki/Mod-Guides#Guide-Directory-Structure)
- - [Welcome.txt](https://github.com/pigcoder3/Text-Fighter/wiki/Mod-Guides#Welcome.txt)
+ - [Welcome.txt](https://github.com/pigcoder3/Text-Fighter/wiki/Mod-Guides#Welcometxt)
  - [items](https://github.com/pigcoder3/Text-Fighter/wiki/Mod-Guides#Items)
  - [locations](https://github.com/pigcoder3/Text-Fighter/wiki/Mod-Guides#Locations)
  - [Enemy](https://github.com/pigcoder3/Text-Fighter/wiki/Mod-Guides#Enemies)
  - [Achievements](https://github.com/pigcoder3/Text-Fighter/wiki/Mod-Guides#Achievements)
- - [Death.txt](https://github.com/pigcoder3/Text-Fighter/wiki/Mod-Guides#Death.txt)
- - [Levelup.txt](https://github.com/pigcoder3/Text-Fighter/wiki/Mod-Guides#Levelup.txt)
- - [Player.txt](https://github.com/pigcoder3/Text-Fighter/wiki/Mod-Guides#Player.txt)
+ - [Death.txt](https://github.com/pigcoder3/Text-Fighter/wiki/Mod-Guides#Deathtxt)
+ - [Levelup.txt](https://github.com/pigcoder3/Text-Fighter/wiki/Mod-Guides#Leveluptxt)
+ - [Player.txt](https://github.com/pigcoder3/Text-Fighter/wiki/Mod-Guides#Playertxt)
 
 ## Guide Directory Structure
 ```
