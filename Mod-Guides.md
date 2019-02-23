@@ -5,6 +5,7 @@ Guides help the player learn about the mod (The items, enemies, etc. inside).
 All information files should be plain text files.
 
 ## Table Of Contents
+ - [Guide Directory Structure](https://github.com/pigcoder3/Text-Fighter/wiki/Mod-Guides#Guide-Directory-Structure)
  - [welcome.txt](https://github.com/pigcoder3/Text-Fighter/wiki/Mod-Guides#Welcome.txt)
  - [items](https://github.com/pigcoder3/Text-Fighter/wiki/Mod-Guides#Items)
  - [locations](https://github.com/pigcoder3/Text-Fighter/wiki/Mod-Guides#Locations)
