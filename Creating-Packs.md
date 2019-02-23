@@ -10,6 +10,8 @@ To create guides for your mods, go to the [mod guides](https://github.com/pigcod
 
 You should invest a few minutes in learning the [json](https://json.org/) syntax if you are planning to create a pack so that nothing messes up. The syntax is very simple.
 
+All keys a case-sensitive (All are in lower case), otherwise the game cannot find the key.
+
 # Table of Contents
 
  - [Mod Package Structure](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Mod-Pack-Structure)
@@ -695,7 +697,7 @@ File example - All methods are located in the `levelupmethods` array
 
 ## Omit.txt Files
 
-Omit files omit enemies, locations, and interfaces with names specified in the file.
+Omit files can omit every type of asset in the game just by specifying the name (or id in levelupmethods and deathmethods cases)
 
 The file should be called `omit.txt` or the game will not be able to find it. Place them in their respective pack directories.
 
@@ -703,7 +705,8 @@ All you have to do is write the name of the thing to be omitted in the file on i
 
 Syntax: `name`
 
-Example File:
+Example File in the locations directory:  
+NOTE: you should not omit the saves or menu locations if they are not replaced by a one with the same exact name
 
 ```
 menu
