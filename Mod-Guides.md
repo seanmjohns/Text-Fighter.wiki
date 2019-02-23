@@ -147,6 +147,7 @@ Choices:
     Name: value
     Description: value
     Function: (Explain here what it does)
+    Usage: The usage of the choice
     Requirements: (Explain any requirements for this choice to be shown)
 
 Entering:
