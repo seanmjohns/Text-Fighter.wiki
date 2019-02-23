@@ -4,7 +4,7 @@ Packs can easily be created by anyone with no programming required (Except some 
 
 A good way to learn the syntax of these packs is to look at the defaults. They are located in `src/main/assets/`. The directory structure is exactly the same.
 
-To test any packs you make, all you need to do is specify them in the packs file (see [config](https://github.com/pigcoder3/Text-Fighter/wiki/Configuration#Packs)) and execute `make` with the `test` option. If you get any PackErrors or Exceptions, you have made a mistake.
+To test any packs you make, all you need to do is specify them in the packs file (see [config](https://github.com/pigcoder3/Text-Fighter/wiki/Configuration#Packs)) and execute `make` with the `test` option. If you get any PackErrors(Shown in red) or Exceptions(See the log file in logs/), you have made a mistake.
 
 You should invest a few minutes in learning the [json](https://json.org/) syntax if you are planning to create a pack so that nothing messes up. The syntax is very simple.
 
