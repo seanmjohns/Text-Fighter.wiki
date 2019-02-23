@@ -2,9 +2,11 @@
 
 Packs can easily be created by anyone with no programming required (Except some understanding of java programming).
 
-A good way to learn the syntax of these packs is to look at the defaults. They are located in `src/main/res/`. Note that the tags are not located in the interfaces directory in the default packs, but they should be in all other packs.
+A good way to learn the syntax of these packs is to look at the defaults. They are located in `src/main/assets/`. The directory structure is exactly the same.
 
 To test any packs you make, all you need to do is specify them in the packs file (see [config](https://github.com/pigcoder3/Text-Fighter/wiki/Configuration#Packs)) and execute `make` with the `test` option. If you get any PackErrors or Exceptions, you have made a mistake.
+
+To create guides for your mods, go to the [mod guides](https://github.com/pigcoder3/Text-Fighter/wiki/Mod-Guides) page.
 
 # Table of Contents
 
@@ -478,7 +480,9 @@ String `name` - The name of the weapon.
 String `description` - A description of the weapon.  
 int `damage` - The amount of damage that the weapon does.  
 int `critchance` - The chance for a critical hit. Example: 50 is 50%, 79 is 79%.  
-int `misschance` - The chance that the attack will miss. See the above example.
+int `misschance` - The chance that the attack will miss. See the above example.  
+int `durability` - The number of uses of the weapon.  
+boolean `unbreakable` - Whether or not the weapon is unbreakable.
 
 ### Armor
 
@@ -490,6 +494,8 @@ double `protectionamount` - The amount of protection the armor gives. Example: 2
 
 String `name` - The name of the tool.
 String `description` - A description of the tool.
+int `durability` - The number of uses of the weapon.  
+boolean `unbreakable` - Whether or not the weapon is unbreakable.
 
 ### SpecialItems
 
@@ -527,45 +533,45 @@ number of turns with double strength that the player has when the game starts: `
 number of turns with invincibility that the player has when the game starts: `turnsWithInvincibilityLeft`.  
 strength potion multiplier: `strengthPotionMultiplier`.
 
-Enemy Values:
+Enemy Values:  
 name: `name`.  
 health: `health`.  
 max health: `maxhp`.  
 strength: `strength`.  
 level requirement: `levelRequirement`.  
-description: `description`.
-
-Item Values:
-name: `name`.  
 description: `description`.  
+durability: `durability`.  
+unbreakable: `unbreakable`.  
 
-Weapon values:
-name: `name`.
+Weapon values:  
+name: `name`.  
 description: `description`.  
 damage: `damage`.  
 critical hit chance: `critChance`.
-miss chance: `missChance`.
-durability: `durability`.
+miss chance: `missChance`.  
+durability: `durability`.  
+unbreakable: `unbreakable`.
 
-Armor Values:
-name: `name`.
-description: `description`.
-protection amount: `protectionAmount`.
+Armor Values:  
+name: `name`.  
+description: `description`.  
+protection amount: `protectionAmount`.  
 
-Tool Values:
-name: `name`.
-description: `description`.
-durability: `durability`.
+Tool Values:  
+name: `name`.  
+description: `description`.  
+durability: `durability`.  
+unbreakable: `unbreakable`.  
 
-Special Item Values:
-name: `name`.
-description: `description`.
+Special Item Values:  
+name: `name`.  
+description: `description`.  
 
 ## Custom Values
 
 Custom values allow you to create new variables.
 
-They are specific to armor, weapons, tools, specialitems, the player, or enemies.
+They are specific to armor, weapons, tools, special items, the player, or enemies.
 
 They are located in the `rootOfPack/customVariables/` directory.
 
@@ -586,7 +592,6 @@ Example of a player custom values file (It only has one custom value but you can
     ]
 }
 ```
-(Ignore the red thing that indicates a syntax error, it is still fine.)
 
 ## Death Methods
 
