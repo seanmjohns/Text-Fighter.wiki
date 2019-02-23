@@ -1,0 +1,232 @@
+# Mod Guides
+
+Guides help the player learn about the mod (The items, enemies, etc. inside).
+
+All information files should be plain text files.
+
+## Table Of Contents
+ - [welcome.txt](https://github.com/pigcoder3/Text-Fighter/wiki/Mod-Guides#Welcome.txt)
+ - [items](https://github.com/pigcoder3/Text-Fighter/wiki/Mod-Guides#Items)
+ - [locations](https://github.com/pigcoder3/Text-Fighter/wiki/Mod-Guides#Locations)
+ - [Enemy](https://github.com/pigcoder3/Text-Fighter/wiki/Mod-Guides#Enemies)
+ - [Achievements](https://github.com/pigcoder3/Text-Fighter/wiki/Mod-Guides#Achievements)
+ - [death.txt](https://github.com/pigcoder3/Text-Fighter/wiki/Mod-Guides#Death.txt)
+ - [levelup.txt](https://github.com/pigcoder3/Text-Fighter/wiki/Mod-Guides#Levelup.txt)
+ - [player.txt](https://github.com/pigcoder3/Text-Fighter/wiki/Mod-Guides#Player.txt)
+
+## Guide Directory Structure
+```
+[modroot]
+  - guide
+    - welcome.txt
+    - items
+      - weapons
+        - ...
+      - tools
+        - ...
+      - armor
+        - ...
+      - specialitems
+        - ...
+    - locations
+      - ...
+    - enemies
+      - ...
+    - achievements
+      - ...
+    - death.txt
+    - levelup.txt
+    - player.txt
+  - ... (assets of the mod)
+```
+
+## Welcome.txt
+
+Welcome.txt should contain the following information:
+
+name of mod,
+author,
+description of the mod, 
+any other necessary information.
+
+## Items
+
+Each basic info value should be just like it is shown in the asset json file with a few exceptions.  
+Percentage values (such as miss chance for weapons) should have a % (percent) symbol after the value.
+Keys should be changed from their parsed name to a name that is easier to be understood by the player.
+
+Item guide pages should conform to a specific format so that they are easier to read. See each type for each format.
+
+### Weapons
+
+```
+Basic info:
+    Name: 
+    Description:
+    Damage:
+    Critical Hit Chance:
+    Miss Chance: 
+    Durability: 
+    Maximum Durability: 
+    Unbreakable: 
+    [Any other custom variables]
+
+Obtaining:
+    Information about how to obtain this weapon (Or just say "Cannot be obtained" if it cannot be).
+
+More Info:
+    Anything that does not go in the other categories.
+````
+
+### Tools
+
+```
+Basic info:
+    Name: value
+    Description: value
+    Durability: value
+    Maximum Durability: value
+    Unbreakable: value
+    [Any other custom variables]
+
+Obtaining:
+    Information about how to obtain this weapon (Or just say "Cannot be obtained" if it cannot be).
+
+More Info:
+    Anything that does not go in the other categories.
+````
+
+### Armor
+
+```
+Basic info:
+    Name: value
+    Description: value
+    Protection Amount: value
+    [Any other custom variables]
+
+Obtaining:
+    Information about how to obtain this armor piece (Or just say "Cannot be obtained" if it cannot be).
+
+More Info:
+    Anything that does not go in the other categories.
+````
+
+### Special Items
+
+```
+Basic info:
+    Name: value
+    Description: value
+    [Any other custom variables]
+
+Obtaining:
+    Information about how to obtain this special item (Or just say "Cannot be obtained" if it cannot be).
+
+More Info:
+    Anything that does not go in the other categories.
+````
+
+## locations
+
+Location guide pages should conform to a specific format so that they are easier to read.
+
+```
+Name: value
+
+Interfaces:
+    Type out all interfaces that represent the names in the location asset files as shown in the interface asset files.
+
+Choices:
+    Name: value
+    Description: value
+    Function: (Explain here what it does)
+    Requirements: (Explain any requirements for this choice to be shown)
+
+Entering:
+    Explain things that happen when the player goes to this location.
+
+Leaving:
+    Explain things that happen when the player leaves the location.
+
+Extra Info:
+
+```
+
+## Enemies
+
+Enemy guide pages should conform to a specific format so that they are easier to read.
+
+```
+Basic Info:
+    Name: value
+    Description: value
+    Strength: value
+    Health: value
+    Maximum Health: value
+    Level Required To Be Fought: value
+    [Any other custom variables]
+
+Requirements:
+    Explain any requirements needed to fight the enemy (Not including the level requirement)
+
+Special Actions:
+    Explain any special actions of the enemy.
+
+Rewards:
+    Explain any rewards that can be received from the enemy. Be sure to include chance of receiving it.
+
+Extra Info:
+    Anything that does not go in the other categories.
+```
+
+## Achievements
+
+Achievement guide pages should conform to a specific format so that they are easier to read.
+
+```
+Basic Info:
+    Name:
+    Description:
+
+Obtaining:
+    Explain how to obtain this achievement.
+
+Rewards:
+    Explain any rewards that can be received from this achievement. Be sure to include the chance that it is received.
+
+Extra Info:
+    Anything that does not go in the other categories.
+```
+
+## Death.txt
+
+There is no format to conform to for deaths.
+
+```
+Explain anything that happens when the player dies.
+```
+
+## Levelup.txt
+
+There is no format to conform to for deaths.
+
+```
+Explain anything that happens when the player levels up.
+```
+
+## Player.txt
+
+Player guide pages should conform to a specific format so that they are easier to read.
+
+```
+
+Values:
+    Explain every value that the player has, including custom values. Use the following format:
+    Name: 
+        Description:
+        Default Value:
+       
+Extra Info:
+    Anything that does not go in the other categories.
+````
