@@ -181,11 +181,11 @@ Special Actions:
 Rewards:
     Explain any rewards that can be received from the enemy. Be sure to include chance of receiving it.
 
-Preactions:
-    Explain any methods that are invoked when the player starts the fight.
+Entering fight:
+    Explain anything that happens when the player enters the fight (premethods).
 
-Postactions:
-    Explain any methods that are invoked when the enemy dies.
+Enemy Dies:
+    Explain anything that happens when the enemy dies (ppostmethods).
 
 Extra Info:
     Anything that does not go in the other categories.
