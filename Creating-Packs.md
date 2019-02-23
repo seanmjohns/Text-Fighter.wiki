@@ -10,7 +10,7 @@ You should invest a few minutes in learning the [json](https://json.org/) syntax
 
 All keys a case-sensitive (All are in lower case), otherwise the game cannot find the key.
 
-To create guides for your mods, go to the [mod guides](https://github.com/pigcoder3/Text-Fighter/wiki/Mod-Guides) page.
+To create guides for your mods, go to the [mod guide](https://github.com/pigcoder3/Text-Fighter/wiki/Mod-Guides) page.
 
 # Table of Contents
 
