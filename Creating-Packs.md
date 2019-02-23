@@ -6,7 +6,7 @@ A good way to learn the syntax of these packs is to look at the defaults. They a
 
 To test any packs you make, all you need to do is specify them in the packs file (see [config](https://github.com/pigcoder3/Text-Fighter/wiki/Configuration#Packs)) and execute `make` with the `test` option. If you get any PackErrors or Exceptions, you have made a mistake.
 
-To create guides for your mods, go to the [mod guides](https://github.com/pigcoder3/Text-Fighter/wiki/Mod-Guides) page.
+To create guides for your mods, go to the [mod guides](https://github.com/pigcoder3/Text-Fighter/wiki/Mod-Guides)(Not Done) page.
 
 # Table of Contents
 
