@@ -141,7 +141,7 @@ Name: value
 Description: A description of the location.
 
 Interfaces:
-    Type out all interfaces that represent the names in the location asset files as shown in the interface asset files.
+    Type out all interfaces that represent the names in the location asset files as shown in the interface asset files (Do not include the choices interface).
 
 Choices:
     Name: value
