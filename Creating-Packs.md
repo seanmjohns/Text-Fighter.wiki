@@ -77,6 +77,8 @@ PackageName
     - deathmethods.json
   - levelupmethods
     - levelupmethods.json
+  - guide
+    - ...
 ```
 
 ## Methods
