@@ -93,9 +93,9 @@ Methods are a basic building block of packs. Different kinds function almost the
 The basic parts of methods are `method`, `class`, `field`, `fieldclass`, `arguments`, and `argumentTypes`.
 
 `method` stores the method that is used.  
-`class` stores the class that contains the `method`.  
+`class` stores the class that contains the `method`. Note that the whole package name is required for this.  
 `field` stores the field that the function acts upon. Fields can also be methods (That contain the same parts as normal methods) that generally return things like elements inside an array (Like the player's inventory). If the field is a method, then the fieldclass is not required.  
-`fieldclass` stores that class that contains the `field`.  
+`fieldclass` stores that class that contains the `field`. Note that the whole package name is required for this.  
 `arguments` are the arguments that are given to the methods.  
 `argumentTypes` are the `arguments` types so that the game knows what method you are talking about.  
 
@@ -163,8 +163,8 @@ They change the basic functionality of the game.
 
 See the Omit section for omitting things.
 
-Required locations: menu, saves, start.  
-They need to keep their name, but they can be edited. If their name is changed, a NullPointerException will be thrown sometime in the game.
+Required locations: saves, start, fight.  
+They need to keep their name, but they can be edited. If their name is changed, the game will refuse to run.
 
 Example:
 
@@ -174,8 +174,8 @@ Example:
 
     "interfaces" : [
 
-        "interface name",
-        "another interface name"
+        "interface_name",
+        "another_interface_name"
 
     ],
 
@@ -183,7 +183,7 @@ Example:
 
         {
             "name" : "choicename",
-            "description" : "desc",
+            "description" : "description",
             "usage" : "usage",
             "methods" : [
 
@@ -191,7 +191,7 @@ Example:
                     "method" : "methodNameInCode",
                     "class" : "classThatContainsTheMethod",
                     "field" : "fieldNameInCode",
-                    "fieldclass" : "TheClassThatContainsTheField",
+                    "fieldclass" : "package.name.TheClassThatContainsTheField",
                     "arguments" : [
 
                         "a string",
@@ -702,7 +702,7 @@ File example - All methods are located in the `levelupmethods` array
 
 ## Choices Of All Locations
 
-Level up methods are methods that are invoked when the player levels up.
+These choices are put into all locations (Except ones that are excluded)
 
 File structure:
 ```
