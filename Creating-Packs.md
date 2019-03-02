@@ -28,6 +28,7 @@ To create guides for your mods, go to the [mod guides](https://github.com/pigcod
  - [Custom Values](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Custom-Values)
  - [Death Methods](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Death-Methods)
  - [Level Up Methods](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Level-up-Methods)
+ - [Choices Of All Locations](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Choices-Of-All-Locations)
  - [Omit Files](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#omittxt-files)
 
 All `methods` of all pack types (eg. methods, requirements, enemy actions, premethods, postmethods, rewardmethods) are restricted to String, int, double, boolean, and Class types. They correspond with 0, 1, 2, 3, and 4.  
@@ -77,6 +78,8 @@ PackageName
     - deathmethods.json
   - levelupmethods
     - levelupmethods.json
+  - choicesOfAllLocations
+    - choicesOfAllLocations.json
   - guide
     - ...
 ```
@@ -694,6 +697,49 @@ File example - All methods are located in the `levelupmethods` array
          },
      ]
 }
+
+```
+
+## Choices Of All Locations
+
+Level up methods are methods that are invoked when the player levels up.
+
+File structure:
+```
+Pack root
+  - ...
+  - choicesOfAllLocations
+    - choicesOfAllLocations.json
+```
+
+They are created just like regular choices from locations, except they have one extra key: "excludes". Place any locations that should not receive this choice in there.
+
+File example - All choices are located in the `choices` array
+```json
+
+{
+    "choices" : [
+        {
+            "name" : "inventory",
+            "description" : "View your inventory.",
+            "methods" : [
+                {
+                    "method" : "movePlayer",
+                    "class" : "org.textfighter.PackMethods",
+                    "arguments" : ["inventory"],
+                    "argumentTypes" : ["0"]
+                }
+            ],
+            "usage" : "inventory",
+            "excludes" : [
+                "saves",
+                "start",
+                "inventory"
+            ]
+        },
+    ]
+}
+
 
 ```
 
