@@ -351,7 +351,6 @@ Tags cannot be omitted, as there is no reason to omit them.
             "method" : "getSaves",
             "arguments" : [],
             "argumentTypes" : [],
-            "field" : "player"
         },
         {
             "tag" : "<coins>",
@@ -359,7 +358,8 @@ Tags cannot be omitted, as there is no reason to omit them.
             "method" : "getCoins",
             "arguments" : [],
             "argumentTypes" : [],
-            "field" : "player"
+            "field" : "player",
+            "fieldclass" : "org.textfighter.TextFighter"
         },
         {
             "tag" : "<mana>",
@@ -368,6 +368,7 @@ Tags cannot be omitted, as there is no reason to omit them.
             "arguments" : [],
             "argumentTypes" : [],
             "field" : "player"
+            "fieldclass" : "org.textfighter.TextFighter"
         },
         {
             "tag" : "<enemies>",
@@ -376,7 +377,6 @@ Tags cannot be omitted, as there is no reason to omit them.
             "arguments" : [],
             "argumentTypes" : []
         }
-
     ]
 }
 ```
