@@ -755,7 +755,7 @@ All you have to do is write the name of the thing to be omitted in the file on i
 Syntax: `name`
 
 Example File in the locations directory:  
-NOTE: you should not omit the saves or menu locations if they are not replaced by a one with the same exact name
+NOTE: you should not omit the saves, menu, or fight locations if they are not replaced by a one with the same exact name
 
 ```
 menu
