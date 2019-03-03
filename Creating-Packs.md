@@ -23,6 +23,7 @@ To create guides for your mods, go to the [mod guides](https://github.com/pigcod
  - [Interfaces](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Interfaces)
  - [Tags](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Tags)
  - [Enemies](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Enemies)
+ - [Achievements](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Achievements)
  - [Items](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Items)
  - [Default Values](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Default-Values)
  - [Custom Values](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Custom-Values)
