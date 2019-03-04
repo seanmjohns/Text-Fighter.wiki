@@ -748,7 +748,7 @@ File example - All choices are located in the `choices` array
 
 Omit files can omit every type of asset in the game just by specifying the name (or id in levelupmethods and deathmethods cases)
 
-The file should be called `omit.txt` or the game will not be able to find it. Place them in their respective pack directories.
+The file should be called `omit.txt` or the game will not be able to find it. Place them in their respective pack directories. You cannot omit defaultvalues and customvariables
 
 All you have to do is write the name of the thing to be omitted in the file on it's own line.
 
