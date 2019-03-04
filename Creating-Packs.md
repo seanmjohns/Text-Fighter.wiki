@@ -520,6 +520,8 @@ default values files set game default values.
 
 The values can be put in at any order.
 
+Custom variables cannot be omitted. Custom Variables are loaded from the custom pack or the default pack, not both.
+
 Syntax: `"key" : "value"`
 
 Example: `"coins" : "10"`
@@ -577,13 +579,15 @@ Special Item Values:
 name: `name`.  
 description: `description`.  
 
-## Custom Values
+## Custom Variables
 
 Custom values allow you to create new variables.
 
 They are specific to armor, weapons, tools, special items, the player, or enemies.
 
 They are located in the `rootOfPack/customVariables/` directory.
+
+Custom variables cannot be omitted. Custom Variables are loaded from the custom pack or the default pack, not both.
 
 `name` stores the name that the game uses to access the custom variable.  
 `value` stores the value of the variable.  
