@@ -26,7 +26,7 @@ To create guides for your mods, go to the [mod guides](https://github.com/pigcod
  - [Achievements](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Achievements)
  - [Items](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Items)
  - [Default Values](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Default-Values)
- - [Custom Values](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Custom-Values)
+ - [Custom Variables](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Custom-Variables)
  - [Death Methods](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Death-Methods)
  - [Level Up Methods](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Level-up-Methods)
  - [Choices Of All Locations](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs#Choices-Of-All-Locations)
@@ -581,7 +581,7 @@ description: `description`.
 
 ## Custom Variables
 
-Custom values allow you to create new variables.
+Custom variables allow you to create new variables.
 
 They are specific to armor, weapons, tools, special items, the player, or enemies.
 
@@ -593,7 +593,7 @@ Custom variables cannot be omitted. Custom Variables are loaded from the custom 
 `value` stores the value of the variable.  
 `valueType` stores a class that represents the class of the variable.
 
-Example of a player custom values file (It only has one custom value but you can have more):
+Example of a player custom variables file (It only has one custom value but you can have more):
 ```json
 {
     "values" : [
