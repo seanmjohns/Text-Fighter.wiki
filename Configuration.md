@@ -2,9 +2,14 @@
 
 The game can be configured to the user's preferences.
 
-## Display Colors (On Unix systems)
+The config file is located:
+  Windows: [home]/%AppData%/TextFighter/config.txt
+  MacOS: [home]/Library/Application Support/TextFighter/config.txt
+  Linux: $XDG_CONFIG_HOME/TextFighter/config.txt
+  Others: [home]/.TextFighter/config.txt
+## Display Colors (On Unix systems, not gui)
 
-The display colors file changes the colors of errors, warnings, output, previous commands, loading progress, and the prompt. Note that they do not work in terminals that do not support ansi escape codes.
+The config file changes the colors of errors, warnings, output, previous commands, loading progress, and the prompt. Note that they do not work in terminals that do not support ansi escape codes.
 
 They can be disabled in the `display` file by typing `disable` on its own line. If codes are outputted then you should disable display colors in the `display` file (This will make the codes not be outputted).
 
@@ -35,20 +40,17 @@ Warnings will be outputted that say if colors are enabled or disabled. If you wi
 
 ## Packs
 
+The config file also changes the mod used.
+
 The game can be modded to ways the users desires.
 
-Packs should be placed in the `packs` directory at the root of the repository
+Packs should be placed in the `packs` directory at the root of the repository.
 
-To use the packs, modify the packs file in the config directory - `config/packs`
+To use them, modify the config file and put the name of the pack on its own line.
 
 Syntax: `packDirectoryName`  
 
 `packDirectoryName` should match the name of the desired pack.
-
-Here is an example of a pack config file: 
-```
-myGreatPack
-```
 
 If you want to create packs go [here](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs).
 
@@ -56,7 +58,7 @@ If you want to create packs go [here](https://github.com/pigcoder3/Text-Fighter/
 
 The user can customize the prompts to anything he/she likes (There are no restrictions).
 
-Create a new line in the `display` file and use the below syntax:
+Create a new line in the `config.txt` file and use the below syntax:
 
 Syntax: `promptString=prompt`
 
