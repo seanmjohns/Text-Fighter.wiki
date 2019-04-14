@@ -48,9 +48,9 @@ Packs should be placed in the `packs` directory at the root of the repository.
 
 To use them, modify the config file and put the name of the pack on its own line.
 
-Syntax: `packDirectoryName`  
+Syntax: `pack=packDirectoryName`  
 
-`packDirectoryName` should match the name of the desired pack.
+`pack=packDirectoryName` should match the name of the desired pack.
 
 If you want to create packs go [here](https://github.com/pigcoder3/Text-Fighter/wiki/Creating-Packs).
 
