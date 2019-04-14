@@ -7,7 +7,7 @@ The config file is located:
   `MacOS: $HOME/Library/Application Support/TextFighter/config.txt`  
   `Linux: $XDG_CONFIG_HOME/TextFighter/config.txt`  
   `Others: $HOME/.TextFighter/config.txt`  
-## Display Colors (On Unix systems, not gui)
+## Display Colors (On Unix systems, but not GUI)
 
 The config file changes the colors of errors, warnings, output, previous commands, loading progress, and the prompt. Note that they do not work in terminals that do not support ansi escape codes.
 
