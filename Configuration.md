@@ -3,10 +3,10 @@
 The game can be configured to the user's preferences.
 
 The config file is located:  
-  `Windows: [home]/%AppData%/TextFighter/config.txt`  
-  `MacOS: [home]/Library/Application Support/TextFighter/config.txt`  
+  `Windows: $HOME/%AppData%/TextFighter/config.txt`  
+  `MacOS: $HOME/Library/Application Support/TextFighter/config.txt`  
   `Linux: $XDG_CONFIG_HOME/TextFighter/config.txt`  
-  `Others: [home]/.TextFighter/config.txt`  
+  `Others: $HOME/.TextFighter/config.txt`  
 ## Display Colors (On Unix systems, not gui)
 
 The config file changes the colors of errors, warnings, output, previous commands, loading progress, and the prompt. Note that they do not work in terminals that do not support ansi escape codes.
