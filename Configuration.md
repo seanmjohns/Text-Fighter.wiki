@@ -31,7 +31,7 @@ warning=yellow
 disableWarnings
 ```
 
-Any changes in the `display` file will not take effect until you relaunch the game (Don't worry about your save, it is saved automatically after every time a player value is changed).
+Any changes in the `display` file will not take effect until you relaunch the game.
 
 ### Warnings
 
