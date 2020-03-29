@@ -2,18 +2,17 @@
 
 The game can be configured to the user's preferences.
 
-The config file is located:  
-  `Windows: $HOME/%AppData%/TextFighter/config.txt`  
-  `MacOS: $HOME/Library/Application Support/TextFighter/config.txt`  
-  `Linux: $XDG_CONFIG_HOME/TextFighter/config.txt`  
-  `Others: $HOME/.TextFighter/config.txt`  
+The config files (modpack preference and display color preferences) are located:  
+  - Windows: `C:\\Program Files\textfighter\config\`  
+  - MacOS: `~/Library/Application Support/textfighter/config/`  
+  - Linux: `/opt/textfighter/config/`  
 ## Display Colors (On Unix systems, but not GUI)
 
 The config file changes the colors of errors, warnings, output, previous commands, loading progress, and the prompt. Note that they do not work in terminals that do not support ansi escape codes.
 
 They can be disabled in the `display` file by typing `disable` on its own line. If codes are outputted then you should disable display colors in the `display` file (This will make the codes not be outputted).
 
-Note that the display colors do not work if you are not using a terminal that supports ANSI escape codes (Most terminals on Unix-like systems do). Windows does not support them. For other terminals, do a quick google search to find out if they support ANSI escape codes. If they are not supported, disable the display colors for a better experience.
+Note that the display colors do not work if you are not using a terminal that does not support ANSI escape codes (Most terminals on Unix-like systems do). They must be [enabled](https://docs.microsoft.com/en-us/windows/console/console-virtual-terminal-sequences?redirectedfrom=MSDN) on the Windows command line (only on Windows10). For other terminals, do a quick google search to find out if they support ANSI escape codes. If they are not supported, disable the display colors for a better experience.
 
 Syntax: `key=color`
 
