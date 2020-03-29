@@ -6,7 +6,7 @@ The config files (modpack preference and display color preferences) are located:
   - Windows: `C:\\Program Files\textfighter\config\`  
   - MacOS: `~/Library/Application Support/textfighter/config/`  
   - Linux: `/opt/textfighter/config/`  
-## Display Colors (On Unix systems, but not GUI)
+## Display Colors (On Unix systems)
 
 The config file changes the colors of errors, warnings, output, previous commands, loading progress, and the prompt. Note that they do not work in terminals that do not support ansi escape codes.
 
