@@ -26,10 +26,10 @@ The save files are located in the saves directory at the root of the repository.
 
 ## Death
 
-When the player's health goes below 1, then the player dies and respawns in the in game menu location with half of their coins gone.
+When the player's health goes below 1, then the player dies and respawns in the in game menu location with half of their coins, magic, and metal scraps gone. This can be modified by modpacks.
 
 ## Winning the game
 
 The game is beaten when the final boss has been killed.  
 The final boss is labeled with " - FINAL BOSS" in the enemy choice menu.  
-Once the player beats the game, he/she can continue on to fight enemies, but when he/she dies, the save is not deleted.
+Once the player beats the game, he/she can continue on to fight enemies and level up.
