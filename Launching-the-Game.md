@@ -1,3 +1,5 @@
 # Launching the Game
 
-Download the latest jar and run it. Ensure that you have the latest version of Java.
+Download the [latest release](https://github.com/seanmjohns/Text-Fighter/releases) jar file and run it.
+
+Note: The latest version of Java is recommended.
