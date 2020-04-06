@@ -223,7 +223,7 @@ Explain anything that happens when the player dies.
 
 ## Levelup.txt
 
-There is no format to conform to for deaths.
+There is no format to conform to for leveling up.
 
 ```
 Explain anything that happens when the player levels up.
