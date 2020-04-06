@@ -1,7 +1,25 @@
 # How To Play
 
 The user is given a list of choices to choose from, what they do, and their usages.  
-The prompt is, by default, a green ' > ' (Angle bracket).
+
+## Text-based
+
+The prompt is, by default, a green ` > ` (Angle bracket) in the text-based environment. 
+
+## Gui
+
+In the gui version, the player types their action into a text field at the bottom of the screen.  
+The game output text will be displayed in the center of the screen.  
+The slider on the right of the screen changes the text size. It is recommended to turn down the text size and enlarge the game window.
+
+#### History
+
+The player can press the up and down arrows with the input text field focused in order to scroll through their input history. This can save time from retyping the same command multiple times.
+
+#### Guide Viewer
+
+In the gui version only, the user can switch to the guide viewer tab at the top of the screen. In this tab, the guide for the current mod, or if the user is playing vanilla textfighter, the vanilla textfighter mod will be shown. On the right side of the screen is a file hierarchy. The files within the hierarchy can be selected and their contents will be shown on the screen. The information is displayed in a specific format that is easy to understand. If you wish to see the format, visit the [mod guides](https://github.com/seanmjohns/Text-Fighter/wiki/Mod-Guides) page.
+
 
 ## Interacting
 
