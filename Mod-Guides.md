@@ -149,6 +149,7 @@ Choices:
     Function: (Explain here what it does)
     Usage: The usage of the choice
     Requirements: (Explain any requirements for this choice to be shown)
+    (Repeat for all the choices within the location)
 
 Entering:
     Explain things that happen when the player goes to this location.
