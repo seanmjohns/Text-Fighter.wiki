@@ -8,13 +8,7 @@ It is intended to be played on linux or macos.
 
 First, make sure you have the latest (recommended) version of [java](https://adoptopenjdk.net/) installed.
 
-Clone the repository: `git clone https://github.com/pigcoder3/Text-Fighter.git`
-
-Go to the repository: `cd Text-Fighter`
-
-Compile the game: `make compile` (Just doing `make` will compile it automatically)
-
-After compiling the game for the first time, you don't need to compile again: `make run` This will just run the game.
+Download the [latest](https://github.com/seanmjohns/Text-Fighter/releases) version of Text Fighter.
 
 [How To Play](https://github.com/pigcoder3/Text-Fighter/wiki/How-To-Play)
 
