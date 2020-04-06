@@ -1,8 +1,8 @@
 # Welcome to the Text-Fighter wiki!
 
-Text-Fighter is a game where the players fight enemies in a text-based environment
+Text Fighter is a game engine for creating text-based games. Text-Fighter is the "vanilla" version (no mods).
 
-It is intended to be played on linux or macos.
+Games created with the Text Fighter game engine can be played on Windows, Linux, and MacOS.
 
 ## Getting started
 
