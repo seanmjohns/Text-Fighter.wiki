@@ -19,7 +19,7 @@ All information files should be plain text files.
 ```
 [modroot]
   - guide
-    - welcome.txt
+    - welcome
     - items
       - weapons
         - ...
@@ -35,11 +35,13 @@ All information files should be plain text files.
       - ...
     - achievements
       - ...
-    - death.txt
-    - levelup.txt
-    - player.txt
+    - death
+    - levelup
+    - player
   - ... (assets of the mod)
 ```
+
+NOTE: Files should have no file extension. There is no functional difference, but it looks better.
 
 ## Welcome.txt
 
