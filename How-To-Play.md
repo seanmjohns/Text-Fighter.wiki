@@ -1,6 +1,7 @@
 # How To Play
 
 The user is given a list of choices to choose from, what they do, and their usages.  
+Much of the following information is for vanilla textfighter. If you want information on a mod, [consult its guide](https://github.com/seanmjohns/Text-Fighter/wiki/How-To-Play#guide-viewer).
 
 ## Text-based
 
@@ -38,13 +39,13 @@ The default color is green.
 
 ## Saving
 
-The game must be saved manually. To save in the default pack, you must go to the menu (not the start menu), and select the "savegame" choice to save the game. To save in other packs, consult their guides.
+The game must be saved manually. To save in vanilla textfighter, you must go to the menu (not the start menu), and select the "savegame" choice to save the game. To save in other packs, consult their guides.
 
 The save files are located in the saves directory at the root of the repository.
 
 ## Death
 
-When the player's health goes below 1, then the player dies and respawns in the in game menu location with half of their coins, magic, and metal scraps gone. This can be modified by modpacks.
+In vanilla textfighter, When the player's health goes below 1, then the player dies and respawns in the in game menu location with half of their coins, magic, and metal scraps gone. This can be modified by modpacks.
 
 ## Winning the game
 
