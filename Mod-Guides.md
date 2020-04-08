@@ -43,9 +43,9 @@ All information files should be plain text files.
 
 NOTE: Files should have no file extension. There is no functional difference, but it looks better.
 
-## Welcome.txt
+## Welcome
 
-Welcome.txt should contain the following information:
+The Welcome file should contain the following information:
 
 name of mod,
 author,
@@ -216,7 +216,7 @@ Extra Info:
     Anything that does not go in the other categories.
 ```
 
-## Death.txt
+## Death
 
 There is no format to conform to for deaths.
 
@@ -224,7 +224,7 @@ There is no format to conform to for deaths.
 Explain anything that happens when the player dies.
 ```
 
-## Levelup.txt
+## Levelup
 
 There is no format to conform to for leveling up.
 
@@ -232,7 +232,7 @@ There is no format to conform to for leveling up.
 Explain anything that happens when the player levels up.
 ```
 
-## Player.txt
+## Player
 
 Player guide pages should conform to a specific format so that they are easier to read.
 
