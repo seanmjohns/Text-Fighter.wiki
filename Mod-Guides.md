@@ -2,17 +2,18 @@
 
 Guides help the player learn about the mod (The items, enemies, etc. inside).
 
-All information files should be plain text files.
+All information files should be plain text files **_without file extensions_**. You will be unable to compile your guide with the vanilla textfighter guide if file extensions are used.
 
 ## Table Of Contents
  - [Guide Directory Structure](https://github.com/pigcoder3/Text-Fighter/wiki/Mod-Guides#Guide-Directory-Structure)
- - [Welcome](https://github.com/pigcoder3/Text-Fighter/wiki/Mod-Guides#Welcometxt)
+ - [Compilation](https://github.com/seanmjohns/Text-Fighter/wiki/Mod-Guides/#compilation)
+ - [Welcome](https://github.com/pigcoder3/Text-Fighter/wiki/Mod-Guides#Welcome)
  - [items](https://github.com/pigcoder3/Text-Fighter/wiki/Mod-Guides#Items)
  - [locations](https://github.com/pigcoder3/Text-Fighter/wiki/Mod-Guides#Locations)
  - [Enemies](https://github.com/pigcoder3/Text-Fighter/wiki/Mod-Guides#Enemies)
  - [Achievements](https://github.com/pigcoder3/Text-Fighter/wiki/Mod-Guides#Achievements)
- - [Death](https://github.com/pigcoder3/Text-Fighter/wiki/Mod-Guides#Deathtxt)
- - [Levelup](https://github.com/pigcoder3/Text-Fighter/wiki/Mod-Guides#Leveluptxt)
+ - [Death](https://github.com/pigcoder3/Text-Fighter/wiki/Mod-Guides#Death)
+ - [Levelup](https://github.com/pigcoder3/Text-Fighter/wiki/Mod-Guides#Levelup)
  - [Player](https://github.com/pigcoder3/Text-Fighter/wiki/Mod-Guides#Playertxt)
 
 ## Guide Directory Structure
@@ -42,6 +43,17 @@ All information files should be plain text files.
 ```
 
 NOTE: Files should have no file extension. There is no functional difference, but it looks better.
+
+## Compilation
+
+To create a complete guide, create guide files using the below formats for everything you create and change, then compile it.
+
+To compile your guide:
+- Place your mod into the `packs` folder (as you would do when playing a pack)
+- Create a guide for your mod by creating guide files for each thing you have changed with your mod. These files should have the formats following this section and with the file structure in the previous section. Anything overwritten should be omitted in your mod (**_otherwise certain guide files will be overwritten by the compilation_**).
+- run the jar with the `compileguide` option like so: `java -jar [jarfile] compileguide` where `[jarfile]` is the name of the textfighter .jar you downloaded.
+
+Compiling guides copies any files from the jar into the guide folder of the pack that are not ommited by the mod.
 
 ## Welcome
 
