@@ -10,6 +10,8 @@ You should invest a few minutes in learning the [json](https://json.org/) syntax
 
 All keys a case-sensitive (All are in lower case), otherwise the mod loader cannot find the key.
 
+If you are confused about anything, it is recommended to checkout the [vanilla textfighter assets](https://github.com/seanmjohns/Text-Fighter/tree/master/src/main/resources/assets).
+
 To create guides for your mods, go to the [mod guides](https://github.com/pigcoder3/Text-Fighter/wiki/Mod-Guides) page.
 
 # Table of Contents
