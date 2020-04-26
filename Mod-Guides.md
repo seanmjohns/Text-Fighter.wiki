@@ -2,7 +2,9 @@
 
 Guides help the player learn about the mod (The items, enemies, etc. inside).
 
-All information files should be plain text files **_without file extensions_**. You will be unable to compile your guide with the vanilla textfighter guide if file extensions are used.
+A copy of your basic guide (only the files you would modify in the final guide) should be kept separate when compiling so that you can continue modifying your guide without hassle. When you are ready to compile, you should copy your guide files over to your mod's `guide` directory. When compiling, missing files are copied into there from the vanilla textfighter guide (unless they are ommitted). **_Note: You MUST [omit files](https://github.com/seanmjohns/Text-Fighter/wiki/Creating-Packs#omittxt-files) that you overwrite with a mod guide file. Otherwise, your mod guide file will be overwritten during compilation_**
+
+All information files should be plain text files **_without file extensions_**. You will be unable to compile your guide with the vanilla textfighter guide if file extensions are used. The vanilla textfighter guide files have the `.txt` file extension so that they can be easily identified by the game engine and the extension is removed during copying. Repeat: Do NOT have ANY file extensions on your guide files.
 
 ## Table Of Contents
  - [Guide Directory Structure](https://github.com/pigcoder3/Text-Fighter/wiki/Mod-Guides#Guide-Directory-Structure)
