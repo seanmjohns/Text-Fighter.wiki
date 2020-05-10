@@ -2,7 +2,7 @@
 
 Packs can easily be created by anyone with no programming required (Except some understanding of java programming).
 
-A good way to learn the syntax of these packs is to look at the defaults. They are located in `src/main/assets/`. The directory structure is exactly the same.
+A good way to learn the syntax of these packs is to look at the defaults. They are located in `src/main/resources/assets/`. The directory structure is exactly the same.
 
 To test any packs you make, all you need to do is specify them in the packs file (see [config](https://github.com/pigcoder3/Text-Fighter/wiki/Configuration#Packs)) and execute the jar with the `test` argument (on the commandline/terminal). If you get any PackErrors (shown in red) or Exceptions (see the log file in the installation folder), you have made a mistake. Note that not all mistakes are caught by the test. If any errors occur, they are logged in the log file for the corresponding game date in the game installation folder. It is NOT recommended to play a mod if any error is shown during the test.
 
