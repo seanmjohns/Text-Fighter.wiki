@@ -520,7 +520,7 @@ The file that the values are stored in is called `defaultValues`
 
 default values files set game default values.
 
-The values can be put in at any order.
+The values can be put in any order.
 
 Custom variables cannot be omitted. Custom Variables are loaded from the custom pack or the default pack, not both.
 
@@ -534,9 +534,10 @@ Player Values:
 coins: `coins`.  
 magic: `magic`.  
 metal scraps: `metalscraps`.  
-strength: `strength`.  
 health: `health`.  
 max health: `maxhp`.  
+total protection: `totalProtection`.
+maximum protection: `maxProtection`.
 health potions: `healthPotions`.  
 strength potions: `strengthPotions`.  
 invincibility potions: `invinciblityPotions`.  
