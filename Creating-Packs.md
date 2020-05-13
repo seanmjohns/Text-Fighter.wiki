@@ -116,9 +116,15 @@ Enemyaction methods are invoked at a random chance. The chance that an action is
 
 `Arguments` are basic keys of methods.
 
-They can hold 4 types of arguments: `integer`, `string`, `boolean`, `methods`, and a special type `null`.
+They can hold 5 regular types of arguments: `integer`, `string`, `boolean`, `method`, `class` and 3 special types: `objects`, `placeholders`, `null`.
 
-Each argument corresponds with an element in the `argumentTypes` array, which tells the game what type the argument is.  
+Each regular argument corresponds with a number in the `argumentTypes` array, which tells the engine what type the argument is:  
+- `string` : `0`  
+- `integer` : `1`  
+- `double` : `2` (decimal number)  
+- `boolean` : `3`  
+- `class` : `4` (Java class)  
+
 Methods that are arguments work just like regular methods. They can also contain methods (and those methods can contain methods, and so on). The return type of the method should match the argumentType that it corresponds with.
 
 #### Special types
