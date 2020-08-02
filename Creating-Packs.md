@@ -1,6 +1,6 @@
 # Creating Packs
 
-Packs can easily be created by anyone with no programming required (Except some understanding of java programming).
+Packs can easily be created by anyone with no programming required (Except some understanding of java programming). The code documentation for the Text Fighter engine can be seen [here](https://seanmjohns.github.io/projects/textfighter/docs/index.html).
 
 A good way to learn the syntax of these packs is to look at the defaults. They are located in `src/main/resources/assets/`. The directory structure is exactly the same.
 
